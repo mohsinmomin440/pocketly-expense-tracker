@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="240" fill="url(#g)"/>
+  <!-- Same geometry as LogoMarkPainter (660 x 540 design box). -->
+  <g transform="translate(194.5 272) scale(0.962)">
+    <rect x="90" y="0" width="444" height="200" rx="40" fill="#34D399"/>
+    <rect x="140" y="50" width="190" height="32" rx="16" fill="#fff" fill-opacity=".7"/>
+    <rect x="0" y="110" width="624" height="430" rx="96" fill="#fff"/>
+    <rect x="460" y="250" width="200" height="150" rx="56" fill="#C7D2FE"/>
+    <circle cx="530" cy="325" r="28" fill="#4F46E5"/>
+    <polyline points="80,450 185,355 265,410 392,282" fill="none" stroke="#4F46E5"
+      stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(392 282) rotate(-45)" d="M62 0 L-22 -58 L-22 58 Z"
+      fill="#4F46E5" stroke="#4F46E5" stroke-width="18" stroke-linejoin="round"/>
+  </g>
+</svg>
