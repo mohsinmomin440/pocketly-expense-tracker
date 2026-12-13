@@ -10,10 +10,13 @@ A private, offline **expense tracker & budget app** built with Flutter.<br>
 Budgets, multiple accounts, recurring payments, insights and an app lock.<br>
 No sign-up, no ads, no tracking, no internet permission. Your money data never leaves your phone.
 
+[![CI](https://github.com/mohsinmomin440/pocketly-expense-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/mohsinmomin440/pocketly-expense-tracker/actions/workflows/ci.yml)
 [![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 ![Platforms](https://img.shields.io/badge/platform-Android%20%7C%20iOS-4F46E5)
 ![Offline first](https://img.shields.io/badge/offline-first-34D399)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-F59E0B)](CONTRIBUTING.md)
+[![GitHub stars](https://img.shields.io/github/stars/mohsinmomin440/pocketly-expense-tracker?style=social)](https://github.com/mohsinmomin440/pocketly-expense-tracker/stargazers)
 [![Privacy](https://img.shields.io/badge/privacy-no%20tracking-7C3AED)](https://pocketly-98p.pages.dev/privacy)
 
 [Website](https://pocketly-98p.pages.dev) · [Privacy policy](https://pocketly-98p.pages.dev/privacy) · [Changelog](CHANGELOG.md)
@@ -108,6 +111,18 @@ Redeploy after editing:
 ```bash
 npx wrangler pages deploy website --project-name pocketly --branch main
 ```
+
+## Contributing
+
+Contributions are welcome! Translations are the easiest way to start: missing keys fall back to English, so even a few translated lines help.
+
+- Read the [contributing guide](CONTRIBUTING.md)
+- Pick a [good first issue](https://github.com/mohsinmomin440/pocketly-expense-tracker/labels/good%20first%20issue)
+- Ask questions in [Discussions](https://github.com/mohsinmomin440/pocketly-expense-tracker/discussions)
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=mohsinmomin440/pocketly-expense-tracker&type=Date)](https://star-history.com/#mohsinmomin440/pocketly-expense-tracker&Date)
 
 ## Author
 

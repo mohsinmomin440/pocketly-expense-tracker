@@ -1,0 +1,25 @@
+name: 💡 Feature request
+description: Suggest an idea for Pocketly
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      placeholder: "I always forget to log cash expenses because..."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Your idea
+      description: How would you like it to work?
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This idea works without internet access, accounts or tracking (Pocketly is offline by design).
+          required: true
