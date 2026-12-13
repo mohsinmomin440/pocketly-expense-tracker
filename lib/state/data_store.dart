@@ -48,21 +48,26 @@ class DataStore extends ChangeNotifier {
 
   List<TxCategory> parents(TxType type, {bool includeArchived = false}) =>
       _categories
-          .where((c) =>
-              c.type == type &&
-              c.parentId == null &&
-              (includeArchived || !c.archived))
+          .where(
+            (c) =>
+                c.type == type &&
+                c.parentId == null &&
+                (includeArchived || !c.archived),
+          )
           .toList();
 
   List<TxCategory> children(int parentId, {bool includeArchived = false}) =>
       _categories
-          .where((c) =>
-              c.parentId == parentId && (includeArchived || !c.archived))
+          .where(
+            (c) => c.parentId == parentId && (includeArchived || !c.archived),
+          )
           .toList();
 
   /// Parent plus all its children (for filters and budgets).
-  Set<int> withChildren(int id) =>
-      {id, ..._categories.where((c) => c.parentId == id).map((c) => c.id!)};
+  Set<int> withChildren(int id) => {
+    id,
+    ..._categories.where((c) => c.parentId == id).map((c) => c.id!),
+  };
 
   String categoryName(L10n l10n, TxCategory? c) {
     if (c == null) return l10n.tr('Uncategorized');

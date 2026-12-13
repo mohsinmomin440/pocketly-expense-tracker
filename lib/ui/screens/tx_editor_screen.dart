@@ -17,15 +17,24 @@ import '../widgets/common.dart';
 import '../widgets/pickers.dart';
 
 class TxEditorScreen extends StatefulWidget {
-  const TxEditorScreen({super.key, this.initial, this.initialType, this.initialDate});
+  const TxEditorScreen({
+    super.key,
+    this.initial,
+    this.initialType,
+    this.initialDate,
+  });
 
   /// Existing transaction (edit) or a template without id (duplicate).
   final Txn? initial;
   final TxType? initialType;
   final DateTime? initialDate;
 
-  static Future<void> open(BuildContext context,
-      {Txn? txn, TxType? type, DateTime? date}) {
+  static Future<void> open(
+    BuildContext context, {
+    Txn? txn,
+    TxType? type,
+    DateTime? date,
+  }) {
     return Navigator.push(
       context,
       MaterialPageRoute(
@@ -75,13 +84,19 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
     final t = widget.initial;
     _type = t?.type ?? widget.initialType ?? TxType.expense;
     _categoryId = t?.categoryId;
-    _accountId = t?.accountId ??
-        (store.activeAccounts.isNotEmpty ? store.activeAccounts.first.id : null);
+    _accountId =
+        t?.accountId ??
+        (store.activeAccounts.isNotEmpty
+            ? store.activeAccounts.first.id
+            : null);
     _toAccountId = t?.toAccountId;
     final now = DateTime.now();
     final d = widget.initialDate;
-    _date = t?.date ??
-        (d == null ? now : DateTime(d.year, d.month, d.day, now.hour, now.minute));
+    _date =
+        t?.date ??
+        (d == null
+            ? now
+            : DateTime(d.year, d.month, d.day, now.hour, now.minute));
     if (t != null) {
       _expr = _formatExpr(t.amount);
       _note.text = t.note;
@@ -127,10 +142,10 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 250), () async {
       final text = _note.text;
-      final s = await context
-          .read<DataStore>()
-          .repo
-          .noteSuggestions(text, categoryId: _categoryId);
+      final s = await context.read<DataStore>().repo.noteSuggestions(
+        text,
+        categoryId: _categoryId,
+      );
       if (!mounted) return;
       setState(() => _suggestions = s.where((x) => x != text).toList());
     });
@@ -188,17 +203,28 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
       lastDate: DateTime(DateTime.now().year + 10),
     );
     if (d != null) {
-      setState(() =>
-          _date = DateTime(d.year, d.month, d.day, _date.hour, _date.minute));
+      setState(
+        () =>
+            _date = DateTime(d.year, d.month, d.day, _date.hour, _date.minute),
+      );
     }
   }
 
   Future<void> _pickTime() async {
     final t = await showTimePicker(
-        context: context, initialTime: TimeOfDay.fromDateTime(_date));
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_date),
+    );
     if (t != null) {
-      setState(() =>
-          _date = DateTime(_date.year, _date.month, _date.day, t.hour, t.minute));
+      setState(
+        () => _date = DateTime(
+          _date.year,
+          _date.month,
+          _date.day,
+          t.hour,
+          t.minute,
+        ),
+      );
     }
   }
 
@@ -242,25 +268,33 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
       );
       // This transaction is the first occurrence; the rule continues after it.
       recurringId = await store.repo.saveRecurring(
-          rule.copyWith(nextDate: rule.occurrenceAfter(_date)));
+        rule.copyWith(nextDate: rule.occurrenceAfter(_date)),
+      );
     }
 
-    await store.saveTxn(Txn(
-      id: widget.initial?.id,
-      type: _type,
-      amount: _amount,
-      categoryId: _type == TxType.transfer ? null : _categoryId,
-      accountId: _accountId!,
-      toAccountId: _type == TxType.transfer ? _toAccountId : null,
-      note: _note.text.trim(),
-      date: _date,
-      recurringId: recurringId,
-    ));
+    await store.saveTxn(
+      Txn(
+        id: widget.initial?.id,
+        type: _type,
+        amount: _amount,
+        categoryId: _type == TxType.transfer ? null : _categoryId,
+        accountId: _accountId!,
+        toAccountId: _type == TxType.transfer ? _toAccountId : null,
+        note: _note.text.trim(),
+        date: _date,
+        recurringId: recurringId,
+      ),
+    );
     if (!mounted) return;
     Navigator.pop(context);
     messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(SnackBar(
-        content: Text(l10n.tr(_isEdit ? 'Transaction updated' : 'Transaction saved'))));
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          l10n.tr(_isEdit ? 'Transaction updated' : 'Transaction saved'),
+        ),
+      ),
+    );
   }
 
   Future<void> _delete() async {
@@ -272,11 +306,15 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
     if (!mounted) return;
     Navigator.pop(context);
     messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(SnackBar(
-      content: Text(l10n.tr('Transaction deleted')),
-      action: SnackBarAction(
-          label: l10n.tr('Undo'), onPressed: () => store.restoreTxns([t])),
-    ));
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l10n.tr('Transaction deleted')),
+        action: SnackBarAction(
+          label: l10n.tr('Undo'),
+          onPressed: () => store.restoreTxns([t]),
+        ),
+      ),
+    );
   }
 
   void _duplicate() {
@@ -287,7 +325,10 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
         fullscreenDialog: true,
         builder: (_) => TxEditorScreen(
           initial: t.copyWith(
-              id: () => null, recurringId: () => null, date: DateTime.now()),
+            id: () => null,
+            recurringId: () => null,
+            date: DateTime.now(),
+          ),
         ),
       ),
     );
@@ -300,8 +341,9 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
       _type = t;
       if (store.category(_categoryId)?.type != t) _categoryId = null;
       if (t == TxType.transfer && _toAccountId == null) {
-        final others =
-            store.activeAccounts.where((a) => a.id != _accountId).toList();
+        final others = store.activeAccounts
+            .where((a) => a.id != _accountId)
+            .toList();
         _toAccountId = others.isEmpty ? null : others.first.id;
       }
     });
@@ -331,13 +373,15 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
         actions: [
           if (_isEdit) ...[
             IconButton(
-                tooltip: l10n.tr('Duplicate'),
-                onPressed: _duplicate,
-                icon: const Icon(Icons.copy_rounded)),
+              tooltip: l10n.tr('Duplicate'),
+              onPressed: _duplicate,
+              icon: const Icon(Icons.copy_rounded),
+            ),
             IconButton(
-                tooltip: l10n.tr('Delete'),
-                onPressed: _delete,
-                icon: const Icon(Icons.delete_outline_rounded)),
+              tooltip: l10n.tr('Delete'),
+              onPressed: _delete,
+              icon: const Icon(Icons.delete_outline_rounded),
+            ),
           ],
         ],
       ),
@@ -349,9 +393,18 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
               child: SegmentedButton<TxType>(
                 showSelectedIcon: false,
                 segments: [
-                  ButtonSegment(value: TxType.expense, label: Text(l10n.tr('Expense'))),
-                  ButtonSegment(value: TxType.income, label: Text(l10n.tr('Income'))),
-                  ButtonSegment(value: TxType.transfer, label: Text(l10n.tr('Transfer'))),
+                  ButtonSegment(
+                    value: TxType.expense,
+                    label: Text(l10n.tr('Expense')),
+                  ),
+                  ButtonSegment(
+                    value: TxType.income,
+                    label: Text(l10n.tr('Income')),
+                  ),
+                  ButtonSegment(
+                    value: TxType.transfer,
+                    label: Text(l10n.tr('Transfer')),
+                  ),
                 ],
                 selected: {_type},
                 onSelectionChanged: (s) => _setType(s.first),
@@ -383,15 +436,21 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
                       height: 20,
                       // Inline validation: a snackbar would cover the keypad.
                       child: _error != null
-                          ? Text(l10n.tr(_error!),
+                          ? Text(
+                              l10n.tr(_error!),
                               style: TextStyle(
-                                  color: context.colors.error,
-                                  fontWeight: FontWeight.w600))
+                                color: context.colors.error,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            )
                           : preview == null
-                              ? null
-                              : Text(preview,
-                                  style: TextStyle(
-                                      color: context.colors.onSurfaceVariant)),
+                          ? null
+                          : Text(
+                              preview,
+                              style: TextStyle(
+                                color: context.colors.onSurfaceVariant,
+                              ),
+                            ),
                     ),
                   ],
                 ),
@@ -410,10 +469,15 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: ChoiceChip(
                             showCheckmark: false,
-                            avatar: Icon(iconFor(c.icon), size: 18, color: Color(c.color)),
+                            avatar: Icon(
+                              iconFor(c.icon),
+                              size: 18,
+                              color: Color(c.color),
+                            ),
                             label: Text(store.categoryName(l10n, c)),
                             selected: _categoryId == c.id,
-                            onSelected: (_) => setState(() => _categoryId = c.id),
+                            onSelected: (_) =>
+                                setState(() => _categoryId = c.id),
                           ),
                         ),
                   ],
@@ -430,43 +494,78 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
                           ListTile(
                             leading: CategoryAvatar.of(cat, size: 40),
                             title: Text(l10n.tr('Category')),
-                            subtitle: Text(cat == null
-                                ? l10n.tr('Choose a category')
-                                : store.categoryPath(l10n, cat)),
+                            subtitle: Text(
+                              cat == null
+                                  ? l10n.tr('Choose a category')
+                                  : store.categoryPath(l10n, cat),
+                            ),
                             trailing: const Icon(Icons.chevron_right_rounded),
                             onTap: () async {
-                              final id = await pickCategory(context, _type,
-                                  selected: _categoryId);
+                              final id = await pickCategory(
+                                context,
+                                _type,
+                                selected: _categoryId,
+                              );
                               if (id != null) setState(() => _categoryId = id);
                             },
                           ),
                         ListTile(
                           leading: CategoryAvatar(
-                              icon: iconFor(store.account(_accountId)?.icon ?? 'wallet'),
-                              color: Color(store.account(_accountId)?.color ?? 0xFF4F46E5),
-                              size: 40),
-                          title: Text(l10n.tr(_type == TxType.transfer ? 'From account' : 'Account')),
-                          subtitle: Text(store.accountName(l10n, store.account(_accountId))),
+                            icon: iconFor(
+                              store.account(_accountId)?.icon ?? 'wallet',
+                            ),
+                            color: Color(
+                              store.account(_accountId)?.color ?? 0xFF4F46E5,
+                            ),
+                            size: 40,
+                          ),
+                          title: Text(
+                            l10n.tr(
+                              _type == TxType.transfer
+                                  ? 'From account'
+                                  : 'Account',
+                            ),
+                          ),
+                          subtitle: Text(
+                            store.accountName(l10n, store.account(_accountId)),
+                          ),
                           trailing: const Icon(Icons.chevron_right_rounded),
                           onTap: () async {
-                            final id = await pickAccount(context, selected: _accountId);
+                            final id = await pickAccount(
+                              context,
+                              selected: _accountId,
+                            );
                             if (id != null) setState(() => _accountId = id);
                           },
                         ),
                         if (_type == TxType.transfer)
                           ListTile(
                             leading: CategoryAvatar(
-                                icon: iconFor(store.account(_toAccountId)?.icon ?? 'bank'),
-                                color: Color(store.account(_toAccountId)?.color ?? 0xFF2563EB),
-                                size: 40),
+                              icon: iconFor(
+                                store.account(_toAccountId)?.icon ?? 'bank',
+                              ),
+                              color: Color(
+                                store.account(_toAccountId)?.color ??
+                                    0xFF2563EB,
+                              ),
+                              size: 40,
+                            ),
                             title: Text(l10n.tr('To account')),
-                            subtitle: Text(_toAccountId == null
-                                ? l10n.tr('Add another account first')
-                                : store.accountName(l10n, store.account(_toAccountId))),
+                            subtitle: Text(
+                              _toAccountId == null
+                                  ? l10n.tr('Add another account first')
+                                  : store.accountName(
+                                      l10n,
+                                      store.account(_toAccountId),
+                                    ),
+                            ),
                             trailing: const Icon(Icons.chevron_right_rounded),
                             onTap: () async {
-                              final id = await pickAccount(context,
-                                  selected: _toAccountId, exclude: _accountId);
+                              final id = await pickAccount(
+                                context,
+                                selected: _toAccountId,
+                                exclude: _accountId,
+                              );
                               if (id != null) setState(() => _toAccountId = id);
                             },
                           ),
@@ -496,9 +595,15 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
                               value: _repeat,
                               underline: const SizedBox(),
                               items: [
-                                DropdownMenuItem(value: null, child: Text(l10n.tr('Never'))),
+                                DropdownMenuItem(
+                                  value: null,
+                                  child: Text(l10n.tr('Never')),
+                                ),
                                 for (final fr in Frequency.values)
-                                  DropdownMenuItem(value: fr, child: Text(l10n.tr(_freqLabel(fr)))),
+                                  DropdownMenuItem(
+                                    value: fr,
+                                    child: Text(l10n.tr(_freqLabel(fr))),
+                                  ),
                               ],
                               onChanged: (v) => setState(() => _repeat = v),
                             ),
@@ -534,8 +639,9 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
                               label: Text(s),
                               onPressed: () {
                                 _note.text = s;
-                                _note.selection =
-                                    TextSelection.collapsed(offset: s.length);
+                                _note.selection = TextSelection.collapsed(
+                                  offset: s.length,
+                                );
                               },
                             ),
                         ],
@@ -571,11 +677,11 @@ class _TxEditorScreenState extends State<TxEditorScreen> {
 }
 
 String _freqLabel(Frequency f) => switch (f) {
-      Frequency.daily => 'Daily',
-      Frequency.weekly => 'Weekly',
-      Frequency.monthly => 'Monthly',
-      Frequency.yearly => 'Yearly',
-    };
+  Frequency.daily => 'Daily',
+  Frequency.weekly => 'Weekly',
+  Frequency.monthly => 'Monthly',
+  Frequency.yearly => 'Yearly',
+};
 
 String frequencyLabel(L10n l10n, Frequency f) => l10n.tr(_freqLabel(f));
 
@@ -633,10 +739,17 @@ class _Keypad extends StatelessWidget {
                             height: 50,
                             child: Center(
                               child: k == '⌫'
-                                  ? const Icon(Icons.backspace_outlined, size: 22)
-                                  : Text(k,
+                                  ? const Icon(
+                                      Icons.backspace_outlined,
+                                      size: 22,
+                                    )
+                                  : Text(
+                                      k,
                                       style: const TextStyle(
-                                          fontSize: 22, fontWeight: FontWeight.w500)),
+                                        fontSize: 22,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
                             ),
                           ),
                         ),
@@ -652,7 +765,9 @@ class _Keypad extends StatelessWidget {
               width: double.infinity,
               child: FilledButton(
                 style: FilledButton.styleFrom(
-                    backgroundColor: color, foregroundColor: Colors.white),
+                  backgroundColor: color,
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: showEquals ? () => onKey('=') : onSave,
                 child: Text(showEquals ? '=' : saveLabel),
               ),

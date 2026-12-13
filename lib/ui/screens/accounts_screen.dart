@@ -24,7 +24,8 @@ class AccountsScreen extends StatelessWidget {
         actions: [
           IconButton(
             tooltip: l10n.tr('Transfer'),
-            onPressed: () => TxEditorScreen.open(context, type: TxType.transfer),
+            onPressed: () =>
+                TxEditorScreen.open(context, type: TxType.transfer),
             icon: const Icon(Icons.swap_horiz_rounded),
           ),
         ],
@@ -40,7 +41,10 @@ class AccountsScreen extends StatelessWidget {
           final store = context.watch<DataStore>();
           final money = context.watch<SettingsController>().money;
           final active = store.accounts.where((a) => !a.archived);
-          final total = active.fold<int>(0, (s, a) => s + (balances[a.id] ?? 0));
+          final total = active.fold<int>(
+            0,
+            (s, a) => s + (balances[a.id] ?? 0),
+          );
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
             children: [
@@ -50,13 +54,20 @@ class AccountsScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l10n.tr('Net worth'),
-                          style: TextStyle(color: context.colors.onSurfaceVariant)),
-                      Text(money.format(total),
-                          style: TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.w800,
-                              color: total < 0 ? context.finance.expense : null)),
+                      Text(
+                        l10n.tr('Net worth'),
+                        style: TextStyle(
+                          color: context.colors.onSurfaceVariant,
+                        ),
+                      ),
+                      Text(
+                        money.format(total),
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w800,
+                          color: total < 0 ? context.finance.expense : null,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -67,15 +78,29 @@ class AccountsScreen extends StatelessWidget {
                   children: [
                     for (final a in store.accounts)
                       ListTile(
-                        leading: CategoryAvatar(icon: iconFor(a.icon), color: Color(a.color), size: 40),
-                        title: Text(store.accountName(l10n, a),
-                            style: TextStyle(
-                                fontWeight: FontWeight.w600,
-                                decoration: a.archived ? TextDecoration.lineThrough : null)),
-                        trailing: Text(money.format(balances[a.id] ?? 0),
-                            style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: (balances[a.id] ?? 0) < 0 ? context.finance.expense : null)),
+                        leading: CategoryAvatar(
+                          icon: iconFor(a.icon),
+                          color: Color(a.color),
+                          size: 40,
+                        ),
+                        title: Text(
+                          store.accountName(l10n, a),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            decoration: a.archived
+                                ? TextDecoration.lineThrough
+                                : null,
+                          ),
+                        ),
+                        trailing: Text(
+                          money.format(balances[a.id] ?? 0),
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: (balances[a.id] ?? 0) < 0
+                                ? context.finance.expense
+                                : null,
+                          ),
+                        ),
                         onTap: () => AccountEditor.open(context, account: a),
                       ),
                   ],
@@ -93,10 +118,14 @@ class AccountEditor extends StatefulWidget {
   const AccountEditor({super.key, this.account});
   final Account? account;
 
-  static Future<void> open(BuildContext context, {Account? account}) => Navigator.push(
-      context,
-      MaterialPageRoute(
-          fullscreenDialog: true, builder: (_) => AccountEditor(account: account)));
+  static Future<void> open(BuildContext context, {Account? account}) =>
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          fullscreenDialog: true,
+          builder: (_) => AccountEditor(account: account),
+        ),
+      );
 
   @override
   State<AccountEditor> createState() => _AccountEditorState();
@@ -109,7 +138,18 @@ class _AccountEditorState extends State<AccountEditor> {
   late int _color;
   bool _archived = false;
 
-  static const _accountIcons = ['wallet', 'bank', 'card', 'savings', 'payments', 'phone', 'business', 'trending_up', 'home', 'money'];
+  static const _accountIcons = [
+    'wallet',
+    'bank',
+    'card',
+    'savings',
+    'payments',
+    'phone',
+    'business',
+    'trending_up',
+    'home',
+    'money',
+  ];
 
   @override
   void initState() {
@@ -142,7 +182,9 @@ class _AccountEditorState extends State<AccountEditor> {
       return;
     }
     final initialText = _initial.text.trim();
-    final initial = initialText.isEmpty ? 0 : Money.parse(initialText.replaceFirst('-', ''));
+    final initial = initialText.isEmpty
+        ? 0
+        : Money.parse(initialText.replaceFirst('-', ''));
     if (initial == null) {
       showSnack(context, l10n.tr('Enter an amount'));
       return;
@@ -152,17 +194,20 @@ class _AccountEditorState extends State<AccountEditor> {
       showSnack(context, l10n.tr('You need at least one active account'));
       return;
     }
-    final keepDefault = a != null && a.isDefault && store.accountName(l10n, a) == name;
-    await store.saveAccount(Account(
-      id: a?.id,
-      name: keepDefault ? a.name : name,
-      icon: _icon,
-      color: _color,
-      initialBalance: initialText.startsWith('-') ? -initial : initial,
-      archived: _archived,
-      sortOrder: a?.sortOrder ?? store.accounts.length,
-      isDefault: keepDefault,
-    ));
+    final keepDefault =
+        a != null && a.isDefault && store.accountName(l10n, a) == name;
+    await store.saveAccount(
+      Account(
+        id: a?.id,
+        name: keepDefault ? a.name : name,
+        icon: _icon,
+        color: _color,
+        initialBalance: initialText.startsWith('-') ? -initial : initial,
+        archived: _archived,
+        sortOrder: a?.sortOrder ?? store.accounts.length,
+        isDefault: keepDefault,
+      ),
+    );
     if (mounted) Navigator.pop(context);
   }
 
@@ -185,9 +230,15 @@ class _AccountEditorState extends State<AccountEditor> {
       moveTo = await showDialog<int>(
         context: context,
         builder: (ctx) => SimpleDialog(
-          title: Text(count > 0
-              ? l10n.tr('{n} transactions use this account. Move them to:', {'n': count})
-              : l10n.tr('Recurring transactions use this account. Move them to:')),
+          title: Text(
+            count > 0
+                ? l10n.tr('{n} transactions use this account. Move them to:', {
+                    'n': count,
+                  })
+                : l10n.tr(
+                    'Recurring transactions use this account. Move them to:',
+                  ),
+          ),
           children: [
             for (final x in others)
               SimpleDialogOption(
@@ -199,11 +250,13 @@ class _AccountEditorState extends State<AccountEditor> {
       );
       if (moveTo == null) return;
     } else {
-      final ok = await confirm(context,
-          title: l10n.tr('Delete'),
-          message: l10n.tr('Delete this account?'),
-          confirmLabel: l10n.tr('Delete'),
-          destructive: true);
+      final ok = await confirm(
+        context,
+        title: l10n.tr('Delete'),
+        message: l10n.tr('Delete this account?'),
+        confirmLabel: l10n.tr('Delete'),
+        destructive: true,
+      );
       if (!ok) return;
     }
     await store.deleteAccount(a.id!, moveTo: moveTo);
@@ -216,19 +269,28 @@ class _AccountEditorState extends State<AccountEditor> {
     final symbol = context.read<SettingsController>().money.symbol;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.tr(widget.account == null ? 'New account' : 'Edit account')),
+        title: Text(
+          l10n.tr(widget.account == null ? 'New account' : 'Edit account'),
+        ),
         actions: [
           if (widget.account != null)
             IconButton(
-                tooltip: l10n.tr('Delete'),
-                onPressed: _delete,
-                icon: const Icon(Icons.delete_outline_rounded)),
+              tooltip: l10n.tr('Delete'),
+              onPressed: _delete,
+              icon: const Icon(Icons.delete_outline_rounded),
+            ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Center(child: CategoryAvatar(icon: iconFor(_icon), color: Color(_color), size: 72)),
+          Center(
+            child: CategoryAvatar(
+              icon: iconFor(_icon),
+              color: Color(_color),
+              size: 72,
+            ),
+          ),
           const SizedBox(height: 16),
           TextField(
             controller: _name,
@@ -240,15 +302,23 @@ class _AccountEditorState extends State<AccountEditor> {
           const SizedBox(height: 8),
           TextField(
             controller: _initial,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+            keyboardType: const TextInputType.numberWithOptions(
+              decimal: true,
+              signed: true,
+            ),
             decoration: InputDecoration(
               labelText: l10n.tr('Starting balance'),
               prefixText: '$symbol ',
-              helperText: l10n.tr('Balance before the first transaction recorded here'),
+              helperText: l10n.tr(
+                'Balance before the first transaction recorded here',
+              ),
             ),
           ),
           const SizedBox(height: 20),
-          Text(l10n.tr('Icon'), style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text(
+            l10n.tr('Icon'),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
@@ -263,14 +333,22 @@ class _AccountEditorState extends State<AccountEditor> {
             ],
           ),
           const SizedBox(height: 20),
-          Text(l10n.tr('Color'), style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text(
+            l10n.tr('Color'),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 10),
-          ColorRowPicker(selected: _color, onChanged: (c) => setState(() => _color = c)),
+          ColorRowPicker(
+            selected: _color,
+            onChanged: (c) => setState(() => _color = c),
+          ),
           if (widget.account != null)
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.tr('Archive account')),
-              subtitle: Text(l10n.tr('Hidden from pickers and the total balance')),
+              subtitle: Text(
+                l10n.tr('Hidden from pickers and the total balance'),
+              ),
               value: _archived,
               onChanged: (v) => setState(() => _archived = v),
             ),

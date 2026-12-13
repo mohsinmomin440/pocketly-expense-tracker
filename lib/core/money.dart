@@ -97,14 +97,16 @@ const List<CurrencyInfo> kCurrencies = [
 /// Formats minor-unit amounts in the user's currency.
 class MoneyFormatter {
   MoneyFormatter(this.currencyCode, {String? locale})
-      : _full = NumberFormat.simpleCurrency(name: currencyCode, locale: locale),
-        _compact = NumberFormat.compactSimpleCurrency(
-            name: currencyCode, locale: locale),
-        _plain = NumberFormat.decimalPatternDigits(
-            locale: locale,
-            decimalDigits:
-                NumberFormat.simpleCurrency(name: currencyCode).decimalDigits ??
-                    2);
+    : _full = NumberFormat.simpleCurrency(name: currencyCode, locale: locale),
+      _compact = NumberFormat.compactSimpleCurrency(
+        name: currencyCode,
+        locale: locale,
+      ),
+      _plain = NumberFormat.decimalPatternDigits(
+        locale: locale,
+        decimalDigits:
+            NumberFormat.simpleCurrency(name: currencyCode).decimalDigits ?? 2,
+      );
 
   final String currencyCode;
   final NumberFormat _full;

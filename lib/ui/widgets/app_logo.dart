@@ -30,11 +30,15 @@ class LogoMarkPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = math.min(size.width / designSize.width,
-        size.height / designSize.height);
+    final scale = math.min(
+      size.width / designSize.width,
+      size.height / designSize.height,
+    );
     canvas.save();
-    canvas.translate((size.width - designSize.width * scale) / 2,
-        (size.height - designSize.height * scale) / 2);
+    canvas.translate(
+      (size.width - designSize.width * scale) / 2,
+      (size.height - designSize.height * scale) / 2,
+    );
     canvas.scale(scale);
     paintMark(canvas, progress);
     canvas.restore();
@@ -52,13 +56,17 @@ class LogoMarkPainter extends CustomPainter {
       final dy = (1 - card) * 170;
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-            Rect.fromLTRB(90, 0 + dy, 534, 200 + dy), const Radius.circular(40)),
+          Rect.fromLTRB(90, 0 + dy, 534, 200 + dy),
+          const Radius.circular(40),
+        ),
         Paint()..color = BrandColors.mint,
       );
       // Card stripe.
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-            Rect.fromLTRB(140, 50 + dy, 330, 82 + dy), const Radius.circular(16)),
+          Rect.fromLTRB(140, 50 + dy, 330, 82 + dy),
+          const Radius.circular(16),
+        ),
         Paint()..color = Colors.white.withValues(alpha: 0.7),
       );
     }
@@ -72,17 +80,24 @@ class LogoMarkPainter extends CustomPainter {
       canvas.translate(-c.dx, -c.dy);
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-            const Rect.fromLTRB(0, 110, 624, 540), const Radius.circular(96)),
+          const Rect.fromLTRB(0, 110, 624, 540),
+          const Radius.circular(96),
+        ),
         Paint()..color = Colors.white,
       );
       // Clasp.
       canvas.drawRRect(
         RRect.fromRectAndRadius(
-            const Rect.fromLTRB(460, 250, 660, 400), const Radius.circular(56)),
+          const Rect.fromLTRB(460, 250, 660, 400),
+          const Radius.circular(56),
+        ),
         Paint()..color = BrandColors.lavender,
       );
       canvas.drawCircle(
-          const Offset(530, 325), 28, Paint()..color = BrandColors.indigo);
+        const Offset(530, 325),
+        28,
+        Paint()..color = BrandColors.indigo,
+      );
       canvas.restore();
     }
 
@@ -167,13 +182,20 @@ const brandGradient = LinearGradient(
 );
 
 /// Paints the full square icon (no rounded corners; launchers mask it).
-void paintAppIcon(Canvas canvas, double size, {bool background = true, double markFraction = 0.62}) {
+void paintAppIcon(
+  Canvas canvas,
+  double size, {
+  bool background = true,
+  double markFraction = 0.62,
+}) {
   if (background) {
     canvas.drawRect(
       Rect.fromLTWH(0, 0, size, size),
       Paint()
-        ..shader = ui.Gradient.linear(Offset.zero, Offset(size, size),
-            const [BrandColors.indigo, BrandColors.violet]),
+        ..shader = ui.Gradient.linear(Offset.zero, Offset(size, size), const [
+          BrandColors.indigo,
+          BrandColors.violet,
+        ]),
     );
     // Soft highlight for depth.
     canvas.drawCircle(
@@ -183,12 +205,16 @@ void paintAppIcon(Canvas canvas, double size, {bool background = true, double ma
         ..shader = ui.Gradient.radial(
           Offset(size * 0.2, size * 0.1),
           size * 0.7,
-          [Colors.white.withValues(alpha: 0.18), Colors.white.withValues(alpha: 0)],
+          [
+            Colors.white.withValues(alpha: 0.18),
+            Colors.white.withValues(alpha: 0),
+          ],
         ),
     );
   }
   final w = size * markFraction;
-  final h = w * LogoMarkPainter.designSize.height / LogoMarkPainter.designSize.width;
+  final h =
+      w * LogoMarkPainter.designSize.height / LogoMarkPainter.designSize.width;
   canvas.save();
   // Optical centring: the card sits on top, so nudge the mark down slightly.
   canvas.translate((size - w) / 2, (size - h) / 2 + size * 0.02);

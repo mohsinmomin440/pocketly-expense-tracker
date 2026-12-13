@@ -38,6 +38,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/lang/
+    - LICENSE
 
 # Regenerate after changing the logo (lib/ui/widgets/app_logo.dart):
 #   flutter test tool/render_brand_assets_test.dart

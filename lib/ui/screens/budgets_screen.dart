@@ -38,13 +38,18 @@ class BudgetStatus {
       period.range.days == 0 ? 0 : period.elapsedDays(now) / period.range.days;
 }
 
-Future<List<BudgetStatus>> loadBudgetStatuses(DataStore store, int firstWeekday) async {
+Future<List<BudgetStatus>> loadBudgetStatuses(
+  DataStore store,
+  int firstWeekday,
+) async {
   final now = DateTime.now();
   final budgets = await store.repo.budgets();
-  return Future.wait(budgets.map((b) async {
-    final p = Period.of(b.period.periodType, now, firstWeekday: firstWeekday);
-    return BudgetStatus(b, p, await store.repo.spentFor(b, p.range), now);
-  }));
+  return Future.wait(
+    budgets.map((b) async {
+      final p = Period.of(b.period.periodType, now, firstWeekday: firstWeekday);
+      return BudgetStatus(b, p, await store.repo.spentFor(b, p.range), now);
+    }),
+  );
 }
 
 class BudgetsScreen extends StatelessWidget {
@@ -72,7 +77,8 @@ class BudgetsScreen extends StatelessWidget {
             return EmptyState(
               icon: Icons.savings_rounded,
               message: context.tr(
-                  'Budgets help you keep spending in check. Create an overall budget or one per category.'),
+                'Budgets help you keep spending in check. Create an overall budget or one per category.',
+              ),
               action: context.tr('Add budget'),
               onAction: () => BudgetEditor.open(context),
             );
@@ -114,9 +120,11 @@ class BudgetProgress extends StatelessWidget {
     final color = s.over
         ? f.expense
         : s.ratio > 0.85 || s.ratio > s.expectedRatio + 0.1
-            ? f.warning
-            : f.income;
-    final name = cat == null ? l10n.tr('Overall spending') : store.categoryName(l10n, cat);
+        ? f.warning
+        : f.income;
+    final name = cat == null
+        ? l10n.tr('Overall spending')
+        : store.categoryName(l10n, cat);
     final periodLabel = l10n.tr(switch (s.budget.period) {
       BudgetPeriod.weekly => 'Weekly',
       BudgetPeriod.monthly => 'Monthly',
@@ -132,66 +140,83 @@ class BudgetProgress extends StatelessWidget {
                 ? CategoryAvatar(
                     icon: Icons.account_balance_wallet_rounded,
                     color: context.colors.primary,
-                    size: dense ? 32 : 40)
+                    size: dense ? 32 : 40,
+                  )
                 : CategoryAvatar.of(cat, size: dense ? 32 : 40),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.w700)),
+                  Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
                   if (!dense)
-                    Text(periodLabel,
-                        style: TextStyle(
-                            fontSize: 12, color: context.colors.onSurfaceVariant)),
+                    Text(
+                      periodLabel,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: context.colors.onSurfaceVariant,
+                      ),
+                    ),
                 ],
               ),
             ),
-            Text('${money.format(s.spent)} / ${money.compact(s.budget.amount)}',
-                style: const TextStyle(fontWeight: FontWeight.w600)),
+            Text(
+              '${money.format(s.spent)} / ${money.compact(s.budget.amount)}',
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
           ],
         ),
         const SizedBox(height: 8),
-        LayoutBuilder(builder: (context, c) {
-          return Stack(
-            clipBehavior: Clip.none,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: LinearProgressIndicator(
-                  value: s.ratio.clamp(0, 1),
-                  minHeight: dense ? 8 : 10,
-                  color: color,
-                  backgroundColor: context.colors.surfaceContainerHighest,
+        LayoutBuilder(
+          builder: (context, c) {
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: s.ratio.clamp(0, 1),
+                    minHeight: dense ? 8 : 10,
+                    color: color,
+                    backgroundColor: context.colors.surfaceContainerHighest,
+                  ),
                 ),
-              ),
-              // Pace marker: where you "should" be today.
-              if (s.period.containsToday)
-                Positioned(
-                  left: (c.maxWidth * s.expectedRatio.clamp(0, 1)) - 1,
-                  top: -3,
-                  bottom: -3,
-                  child: Container(width: 2, color: context.colors.onSurface.withValues(alpha: 0.5)),
-                ),
-            ],
-          );
-        }),
+                // Pace marker: where you "should" be today.
+                if (s.period.containsToday)
+                  Positioned(
+                    left: (c.maxWidth * s.expectedRatio.clamp(0, 1)) - 1,
+                    top: -3,
+                    bottom: -3,
+                    child: Container(
+                      width: 2,
+                      color: context.colors.onSurface.withValues(alpha: 0.5),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
         if (!dense) ...[
           const SizedBox(height: 8),
           Text(
             s.over
-                ? l10n.tr('Over budget by {a}', {'a': money.format(-s.remaining)})
+                ? l10n.tr('Over budget by {a}', {
+                    'a': money.format(-s.remaining),
+                  })
                 : l10n.tr('{a} left · {d}/day for {n} days', {
                     'a': money.format(s.remaining),
                     'd': money.format(s.perDayLeft),
                     'n': s.daysLeft,
                   }),
             style: TextStyle(
-                color: s.over ? f.expense : context.colors.onSurfaceVariant,
-                fontSize: 13),
+              color: s.over ? f.expense : context.colors.onSurfaceVariant,
+              fontSize: 13,
+            ),
           ),
         ],
       ],
@@ -244,13 +269,20 @@ class _BudgetEditorState extends State<BudgetEditor> {
     }
     final store = context.read<DataStore>();
     // One budget per category: replace an existing one for the same target.
-    final existing = (await store.repo.budgets())
-        .where((b) => b.categoryId == _categoryId && b.id != widget.budget?.id);
+    final existing = (await store.repo.budgets()).where(
+      (b) => b.categoryId == _categoryId && b.id != widget.budget?.id,
+    );
     for (final b in existing) {
       await store.repo.deleteBudget(b.id!);
     }
-    await store.saveBudget(Budget(
-        id: widget.budget?.id, categoryId: _categoryId, amount: amount, period: _period));
+    await store.saveBudget(
+      Budget(
+        id: widget.budget?.id,
+        categoryId: _categoryId,
+        amount: amount,
+        period: _period,
+      ),
+    );
     if (mounted) Navigator.pop(context);
   }
 
@@ -261,33 +293,53 @@ class _BudgetEditorState extends State<BudgetEditor> {
     final cat = store.category(_categoryId);
     return Padding(
       padding: EdgeInsets.fromLTRB(
-          16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
+        16,
+        0,
+        16,
+        16 + MediaQuery.of(context).viewInsets.bottom,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.tr(widget.budget == null ? 'Add budget' : 'Edit budget'),
-              style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            l10n.tr(widget.budget == null ? 'Add budget' : 'Edit budget'),
+            style: context.text.titleLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 16),
           Card(
-            color: context.colors.surfaceContainerHighest.withValues(alpha: 0.5),
+            color: context.colors.surfaceContainerHighest.withValues(
+              alpha: 0.5,
+            ),
             child: ListTile(
               leading: cat == null
                   ? CategoryAvatar(
                       icon: Icons.account_balance_wallet_rounded,
                       color: context.colors.primary,
-                      size: 40)
+                      size: 40,
+                    )
                   : CategoryAvatar.of(cat, size: 40),
-              title: Text(cat == null ? l10n.tr('Overall spending') : store.categoryPath(l10n, cat)),
+              title: Text(
+                cat == null
+                    ? l10n.tr('Overall spending')
+                    : store.categoryPath(l10n, cat),
+              ),
               subtitle: Text(l10n.tr('Tap to change')),
               trailing: cat == null
                   ? null
                   : IconButton(
                       tooltip: l10n.tr('Overall spending'),
                       icon: const Icon(Icons.close_rounded),
-                      onPressed: () => setState(() => _categoryId = null)),
+                      onPressed: () => setState(() => _categoryId = null),
+                    ),
               onTap: () async {
-                final id = await pickCategory(context, TxType.expense, selected: _categoryId);
+                final id = await pickCategory(
+                  context,
+                  TxType.expense,
+                  selected: _categoryId,
+                );
                 if (id != null) setState(() => _categoryId = id);
               },
             ),
@@ -306,9 +358,18 @@ class _BudgetEditorState extends State<BudgetEditor> {
           SegmentedButton<BudgetPeriod>(
             showSelectedIcon: false,
             segments: [
-              ButtonSegment(value: BudgetPeriod.weekly, label: Text(l10n.tr('Weekly'))),
-              ButtonSegment(value: BudgetPeriod.monthly, label: Text(l10n.tr('Monthly'))),
-              ButtonSegment(value: BudgetPeriod.yearly, label: Text(l10n.tr('Yearly'))),
+              ButtonSegment(
+                value: BudgetPeriod.weekly,
+                label: Text(l10n.tr('Weekly')),
+              ),
+              ButtonSegment(
+                value: BudgetPeriod.monthly,
+                label: Text(l10n.tr('Monthly')),
+              ),
+              ButtonSegment(
+                value: BudgetPeriod.yearly,
+                label: Text(l10n.tr('Yearly')),
+              ),
             ],
             selected: {_period},
             onSelectionChanged: (s) => setState(() => _period = s.first),
@@ -320,8 +381,9 @@ class _BudgetEditorState extends State<BudgetEditor> {
                 Expanded(
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(64, 52),
-                        foregroundColor: context.colors.error),
+                      minimumSize: const Size(64, 52),
+                      foregroundColor: context.colors.error,
+                    ),
                     onPressed: () async {
                       await store.deleteBudget(widget.budget!.id!);
                       if (context.mounted) Navigator.pop(context);
@@ -335,16 +397,20 @@ class _BudgetEditorState extends State<BudgetEditor> {
                 IconButton.filledTonal(
                   tooltip: l10n.tr('Details'),
                   onPressed: () => CategoryDetailScreen.open(
-                      context,
-                      widget.budget!.categoryId!,
-                      Period.of(_period.periodType, DateTime.now())),
+                    context,
+                    widget.budget!.categoryId!,
+                    Period.of(_period.periodType, DateTime.now()),
+                  ),
                   icon: const Icon(Icons.insights_rounded),
                 ),
                 const SizedBox(width: 12),
               ],
               Expanded(
                 flex: 2,
-                child: FilledButton(onPressed: _save, child: Text(l10n.tr('Save'))),
+                child: FilledButton(
+                  onPressed: _save,
+                  child: Text(l10n.tr('Save')),
+                ),
               ),
             ],
           ),

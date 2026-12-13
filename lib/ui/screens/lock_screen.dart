@@ -104,9 +104,12 @@ class _LockScreenState extends State<LockScreen> {
             const Spacer(),
             const AppLogo(size: 76),
             const SizedBox(height: 16),
-            Text(context.tr('Enter passcode'),
-                style: context.text.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              context.tr('Enter passcode'),
+              style: context.text.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 24),
             PinDots(length: _pin.length, error: _error),
             const SizedBox(height: 12),
@@ -114,23 +117,30 @@ class _LockScreenState extends State<LockScreen> {
               height: 20,
               child: Text(
                 left != null
-                    ? context.tr('Too many attempts. Try again in {s} seconds.', {'s': '$wait'})
+                    ? context.tr(
+                        'Too many attempts. Try again in {s} seconds.',
+                        {'s': '$wait'},
+                      )
                     : _error
-                        ? context.tr('Wrong passcode')
-                        : '',
+                    ? context.tr('Wrong passcode')
+                    : '',
                 style: TextStyle(color: context.colors.error),
               ),
             ),
             const Spacer(),
             PinPad(
               onDigit: _input,
-              onBackspace: () => setState(() =>
-                  _pin = _pin.isEmpty ? '' : _pin.substring(0, _pin.length - 1)),
+              onBackspace: () => setState(
+                () => _pin = _pin.isEmpty
+                    ? ''
+                    : _pin.substring(0, _pin.length - 1),
+              ),
               extra: bio
                   ? IconButton(
                       iconSize: 32,
                       onPressed: _biometric,
-                      icon: const Icon(Icons.fingerprint_rounded))
+                      icon: const Icon(Icons.fingerprint_rounded),
+                    )
                   : null,
             ),
             const SizedBox(height: 24),
@@ -188,22 +198,31 @@ class _PasscodeSetupScreenState extends State<PasscodeSetupScreen> {
           children: [
             const Spacer(),
             Text(
-              context.tr(_first.isEmpty ? 'Create a passcode' : 'Confirm passcode'),
-              style: context.text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+              context.tr(
+                _first.isEmpty ? 'Create a passcode' : 'Confirm passcode',
+              ),
+              style: context.text.titleLarge?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             const SizedBox(height: 24),
             PinDots(length: _pin.length, error: _error),
             const SizedBox(height: 12),
             SizedBox(
               height: 20,
-              child: Text(_error ? context.tr('Passcodes did not match') : '',
-                  style: TextStyle(color: context.colors.error)),
+              child: Text(
+                _error ? context.tr('Passcodes did not match') : '',
+                style: TextStyle(color: context.colors.error),
+              ),
             ),
             const Spacer(),
             PinPad(
               onDigit: _input,
-              onBackspace: () => setState(() =>
-                  _pin = _pin.isEmpty ? '' : _pin.substring(0, _pin.length - 1)),
+              onBackspace: () => setState(
+                () => _pin = _pin.isEmpty
+                    ? ''
+                    : _pin.substring(0, _pin.length - 1),
+              ),
             ),
             const SizedBox(height: 24),
           ],
@@ -256,13 +275,15 @@ class PinPad extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget key(String d) => _PadKey(
-          onTap: () {
-            HapticFeedback.selectionClick();
-            onDigit(d);
-          },
-          child: Text(d,
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w500)),
-        );
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onDigit(d);
+      },
+      child: Text(
+        d,
+        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w500),
+      ),
+    );
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 320),
       child: Column(

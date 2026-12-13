@@ -55,7 +55,8 @@ class L10n {
     return s;
   }
 
-  bool has(String key) => _strings.containsKey(key) || _fallback.containsKey(key);
+  bool has(String key) =>
+      _strings.containsKey(key) || _fallback.containsKey(key);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {
@@ -72,8 +73,9 @@ class _L10nDelegate extends LocalizationsDelegate<L10n> {
     if (cached != null) return cached;
     try {
       final raw = await rootBundle.loadString('assets/lang/$code.json');
-      final map = (json.decode(raw) as Map<String, dynamic>)
-          .map((k, v) => MapEntry(k, v.toString()));
+      final map = (json.decode(raw) as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, v.toString()),
+      );
       return _cache[code] = map;
     } catch (_) {
       return _cache[code] = {};

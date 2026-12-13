@@ -179,63 +179,75 @@ class AppDatabase {
     batch.execute('CREATE INDEX idx_tx_date ON transactions(date)');
     batch.execute('CREATE INDEX idx_tx_day ON transactions(day)');
     batch.execute(
-        'CREATE INDEX idx_tx_cat_day ON transactions(category_id, day)');
+      'CREATE INDEX idx_tx_cat_day ON transactions(category_id, day)',
+    );
     batch.execute('CREATE INDEX idx_tx_account ON transactions(account_id)');
-    batch.execute('CREATE INDEX idx_tx_to_account ON transactions(to_account_id)');
+    batch.execute(
+      'CREATE INDEX idx_tx_to_account ON transactions(to_account_id)',
+    );
     batch.execute('CREATE INDEX idx_cat_parent ON categories(parent_id)');
     await batch.commit(noResult: true);
   }
 
   /// Inserts default categories and the Cash account. Also used by
   /// "Reset categories" (categories only).
-  static Future<void> seedDefaults(DatabaseExecutor db,
-      {bool categoriesOnly = false}) async {
+  static Future<void> seedDefaults(
+    DatabaseExecutor db, {
+    bool categoriesOnly = false,
+  }) async {
     if (!categoriesOnly) {
       await db.insert(
-          'accounts',
-          const Account(
-                  name: 'Cash', icon: 'wallet', color: 0xFF16A34A, isDefault: true)
-              .toMap());
+        'accounts',
+        const Account(
+          name: 'Cash',
+          icon: 'wallet',
+          color: 0xFF16A34A,
+          isDefault: true,
+        ).toMap(),
+      );
     }
     var order = 0;
     for (final s in _expenseSeeds) {
       final pid = await db.insert(
-          'categories',
-          TxCategory(
-                  name: s.name,
-                  type: TxType.expense,
-                  icon: s.icon,
-                  color: s.color,
-                  isDefault: true,
-                  sortOrder: order++)
-              .toMap());
+        'categories',
+        TxCategory(
+          name: s.name,
+          type: TxType.expense,
+          icon: s.icon,
+          color: s.color,
+          isDefault: true,
+          sortOrder: order++,
+        ).toMap(),
+      );
       var childOrder = 0;
       for (final (name, icon) in s.children) {
         await db.insert(
-            'categories',
-            TxCategory(
-                    name: name,
-                    type: TxType.expense,
-                    parentId: pid,
-                    icon: icon,
-                    color: s.color,
-                    isDefault: true,
-                    sortOrder: childOrder++)
-                .toMap());
+          'categories',
+          TxCategory(
+            name: name,
+            type: TxType.expense,
+            parentId: pid,
+            icon: icon,
+            color: s.color,
+            isDefault: true,
+            sortOrder: childOrder++,
+          ).toMap(),
+        );
       }
     }
     order = 0;
     for (final s in _incomeSeeds) {
       await db.insert(
-          'categories',
-          TxCategory(
-                  name: s.name,
-                  type: TxType.income,
-                  icon: s.icon,
-                  color: s.color,
-                  isDefault: true,
-                  sortOrder: order++)
-              .toMap());
+        'categories',
+        TxCategory(
+          name: s.name,
+          type: TxType.income,
+          icon: s.icon,
+          color: s.color,
+          isDefault: true,
+          sortOrder: order++,
+        ).toMap(),
+      );
     }
   }
 

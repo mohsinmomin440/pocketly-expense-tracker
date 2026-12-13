@@ -55,10 +55,15 @@ class DashboardScreen extends StatelessWidget {
     final prev = month.previous;
     // Same number of days into last month, but never past its end (e.g. on
     // 31 March the comparison is all of February, not 1 Feb to 3 Mar).
-    final prevMtdEnd =
-        DateTime(prev.start.year, prev.start.month, prev.start.day + elapsed);
+    final prevMtdEnd = DateTime(
+      prev.start.year,
+      prev.start.month,
+      prev.start.day + elapsed,
+    );
     final prevMtd = DateRange(
-        prev.start, prevMtdEnd.isAfter(prev.end) ? prev.end : prevMtdEnd);
+      prev.start,
+      prevMtdEnd.isAfter(prev.end) ? prev.end : prevMtdEnd,
+    );
     final r = s.repo;
     final results = await Future.wait([
       r.accountBalances(),
@@ -95,11 +100,15 @@ class DashboardScreen extends StatelessWidget {
         title: Text(context.tr('Overview')),
         actions: [
           IconButton(
-            tooltip: context.tr(settings.hideAmounts ? 'Show amounts' : 'Hide amounts'),
+            tooltip: context.tr(
+              settings.hideAmounts ? 'Show amounts' : 'Hide amounts',
+            ),
             onPressed: () => settings.setHideAmounts(!settings.hideAmounts),
-            icon: Icon(settings.hideAmounts
-                ? Icons.visibility_off_rounded
-                : Icons.visibility_rounded),
+            icon: Icon(
+              settings.hideAmounts
+                  ? Icons.visibility_off_rounded
+                  : Icons.visibility_rounded,
+            ),
           ),
         ],
       ),
@@ -133,7 +142,9 @@ class DashboardScreen extends StatelessWidget {
               child: d.recent.isEmpty
                   ? EmptyState(
                       icon: Icons.receipt_long_rounded,
-                      message: context.tr('No transactions yet. Tap + to add your first one.'),
+                      message: context.tr(
+                        'No transactions yet. Tap + to add your first one.',
+                      ),
                     )
                   : Column(
                       children: [
@@ -167,43 +178,51 @@ class _BalanceHero extends StatelessWidget {
     // Always use the deep light-scheme primary so white text stays readable
     // in dark mode too (the dark-scheme primary is a pale pastel).
     final cs = ColorScheme.fromSeed(seedColor: settings.accent);
-    String fmt(int v) => settings.hideAmounts ? '••••••' : settings.money.format(v);
+    String fmt(int v) =>
+        settings.hideAmounts ? '••••••' : settings.money.format(v);
     final lang = context.l10n.locale.languageCode;
 
     Widget stat(IconData icon, String label, int value) => Expanded(
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(icon, color: Colors.white, size: 18),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(label,
-                        style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.8), fontSize: 12)),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text(fmt(value),
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 15)),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.18),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, color: Colors.white, size: 18),
           ),
-        );
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.8),
+                    fontSize: 12,
+                  ),
+                ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    fmt(value),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
 
     return Container(
       padding: const EdgeInsets.all(20),
@@ -225,26 +244,44 @@ class _BalanceHero extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(context.tr('Total balance'),
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.85))),
+          Text(
+            context.tr('Total balance'),
+            style: TextStyle(color: Colors.white.withValues(alpha: 0.85)),
+          ),
           const SizedBox(height: 4),
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(fmt(total),
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 34,
-                    fontWeight: FontWeight.w800)),
+            child: Text(
+              fmt(total),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 34,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
           ),
           const SizedBox(height: 4),
-          Text(DateFormat.yMMMM(lang).format(DateTime.now()),
-              style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13)),
+          Text(
+            DateFormat.yMMMM(lang).format(DateTime.now()),
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.8),
+              fontSize: 13,
+            ),
+          ),
           const SizedBox(height: 16),
           Row(
             children: [
-              stat(Icons.south_west_rounded, context.tr('Income'), data.month.income),
+              stat(
+                Icons.south_west_rounded,
+                context.tr('Income'),
+                data.month.income,
+              ),
               const SizedBox(width: 12),
-              stat(Icons.north_east_rounded, context.tr('Expense'), data.month.expense),
+              stat(
+                Icons.north_east_rounded,
+                context.tr('Expense'),
+                data.month.expense,
+              ),
             ],
           ),
         ],
@@ -273,28 +310,39 @@ class _AccountsStrip extends StatelessWidget {
               child: Card(
                 child: InkWell(
                   borderRadius: BorderRadius.circular(16),
-                  onTap: () => Navigator.push(context,
-                      MaterialPageRoute(builder: (_) => const AccountsScreen())),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const AccountsScreen()),
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Row(
                       children: [
                         CategoryAvatar(
-                            icon: iconFor(a.icon), color: Color(a.color), size: 36),
+                          icon: iconFor(a.icon),
+                          color: Color(a.color),
+                          size: 36,
+                        ),
                         const SizedBox(width: 10),
                         Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(store.accountName(context.l10n, a),
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    color: context.colors.onSurfaceVariant)),
                             Text(
-                                settings.hideAmounts
-                                    ? '••••'
-                                    : settings.money.format(balances[a.id] ?? 0),
-                                style: const TextStyle(fontWeight: FontWeight.w700)),
+                              store.accountName(context.l10n, a),
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: context.colors.onSurfaceVariant,
+                              ),
+                            ),
+                            Text(
+                              settings.hideAmounts
+                                  ? '••••'
+                                  : settings.money.format(balances[a.id] ?? 0),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
                           ],
                         ),
                       ],
@@ -339,24 +387,31 @@ class _Insights extends StatelessWidget {
     final change = prev == 0 ? null : (data.month.expense - prev) / prev * 100;
 
     Widget tile(String label, String value, {Widget? extra}) => Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12, color: context.colors.onSurfaceVariant)),
-              const SizedBox(height: 4),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: Text(value,
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-              ),
-              ?extra,
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 12,
+              color: context.colors.onSurfaceVariant,
+            ),
           ),
-        );
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              value,
+              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+            ),
+          ),
+          ?extra,
+        ],
+      ),
+    );
 
     return SectionCard(
       title: context.tr('This month at a glance'),
@@ -376,20 +431,29 @@ class _Insights extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: (change > 0 ? f.expense : f.income).withValues(alpha: 0.1),
+                color: (change > 0 ? f.expense : f.income).withValues(
+                  alpha: 0.1,
+                ),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
                 children: [
-                  Icon(change > 0 ? Icons.trending_up_rounded : Icons.trending_down_rounded,
-                      color: change > 0 ? f.expense : f.income),
+                  Icon(
+                    change > 0
+                        ? Icons.trending_up_rounded
+                        : Icons.trending_down_rounded,
+                    color: change > 0 ? f.expense : f.income,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(context.tr(
+                    child: Text(
+                      context.tr(
                         change > 0
                             ? 'You spent {p}% more than this time last month'
                             : 'You spent {p}% less than this time last month',
-                        {'p': change.abs().toStringAsFixed(0)})),
+                        {'p': change.abs().toStringAsFixed(0)},
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -411,7 +475,10 @@ class _BudgetsCard extends StatelessWidget {
       return Card(
         child: ListTile(
           leading: CategoryAvatar(
-              icon: Icons.savings_rounded, color: context.colors.primary, size: 40),
+            icon: Icons.savings_rounded,
+            color: context.colors.primary,
+            size: 40,
+          ),
           title: Text(context.tr('Set a monthly budget')),
           subtitle: Text(context.tr('Get warned before you overspend')),
           trailing: const Icon(Icons.chevron_right_rounded),
@@ -453,8 +520,11 @@ class _TopCategories extends StatelessWidget {
             InkWell(
               onTap: c.categoryId == null
                   ? null
-                  : () => CategoryDetailScreen.open(context, c.categoryId!,
-                      Period.of(PeriodType.month, DateTime.now())),
+                  : () => CategoryDetailScreen.open(
+                      context,
+                      c.categoryId!,
+                      Period.of(PeriodType.month, DateTime.now()),
+                    ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(
@@ -469,13 +539,23 @@ class _TopCategories extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Text(
-                                    store.categoryName(context.l10n, store.category(c.categoryId)),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                                  store.categoryName(
+                                    context.l10n,
+                                    store.category(c.categoryId),
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                               ),
-                              Text(money.format(c.total),
-                                  style: const TextStyle(fontWeight: FontWeight.w600)),
+                              Text(
+                                money.format(c.total),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                             ],
                           ),
                           const SizedBox(height: 6),
@@ -484,8 +564,12 @@ class _TopCategories extends StatelessWidget {
                             child: LinearProgressIndicator(
                               value: max == 0 ? 0 : c.total / max,
                               minHeight: 6,
-                              color: Color(store.category(c.categoryId)?.color ?? 0xFF90A4AE),
-                              backgroundColor: context.colors.surfaceContainerHighest,
+                              color: Color(
+                                store.category(c.categoryId)?.color ??
+                                    0xFF90A4AE,
+                              ),
+                              backgroundColor:
+                                  context.colors.surfaceContainerHighest,
                             ),
                           ),
                         ],
@@ -513,7 +597,9 @@ class _Upcoming extends StatelessWidget {
       title: context.tr('Upcoming'),
       action: context.tr('Manage'),
       onAction: () => Navigator.push(
-          context, MaterialPageRoute(builder: (_) => const RecurringScreen())),
+        context,
+        MaterialPageRoute(builder: (_) => const RecurringScreen()),
+      ),
       padding: const EdgeInsets.fromLTRB(0, 16, 0, 8),
       child: Column(
         children: [
@@ -521,19 +607,29 @@ class _Upcoming extends StatelessWidget {
             ListTile(
               leading: r.type == TxType.transfer
                   ? CategoryAvatar(
-                      icon: Icons.swap_horiz_rounded, color: context.finance.transfer, size: 40)
+                      icon: Icons.swap_horiz_rounded,
+                      color: context.finance.transfer,
+                      size: 40,
+                    )
                   : CategoryAvatar.of(store.category(r.categoryId), size: 40),
               title: Text(
-                  r.note.isNotEmpty
-                      ? r.note
-                      : r.type == TxType.transfer
-                          ? context.tr('Transfer')
-                          : store.categoryName(context.l10n, store.category(r.categoryId)),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis),
+                r.note.isNotEmpty
+                    ? r.note
+                    : r.type == TxType.transfer
+                    ? context.tr('Transfer')
+                    : store.categoryName(
+                        context.l10n,
+                        store.category(r.categoryId),
+                      ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
               subtitle: Text(settings.formatDate(r.nextDate)),
-              trailing: AmountText(r.amount,
-                  type: r.type, style: const TextStyle(fontWeight: FontWeight.w700)),
+              trailing: AmountText(
+                r.amount,
+                type: r.type,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
             ),
         ],
       ),

@@ -32,9 +32,9 @@ class _HomeShellState extends State<HomeShell> {
   final Set<int> _visited = {0};
 
   void _select(int i) => setState(() {
-        _index = i;
-        _visited.add(i);
-      });
+    _index = i;
+    _visited.add(i);
+  });
 
   @override
   void initState() {
@@ -90,25 +90,30 @@ class _HomeShellState extends State<HomeShell> {
         onSelected: _select,
         items: [
           FloatingNavItem(
-              icon: Icons.home_outlined,
-              selectedIcon: Icons.home_rounded,
-              label: context.tr('Home')),
+            icon: Icons.home_outlined,
+            selectedIcon: Icons.home_rounded,
+            label: context.tr('Home'),
+          ),
           FloatingNavItem(
-              icon: Icons.receipt_long_outlined,
-              selectedIcon: Icons.receipt_long_rounded,
-              label: context.tr('Transactions')),
+            icon: Icons.receipt_long_outlined,
+            selectedIcon: Icons.receipt_long_rounded,
+            label: context.tr('Transactions'),
+          ),
           FloatingNavItem(
-              icon: Icons.pie_chart_outline_rounded,
-              selectedIcon: Icons.pie_chart_rounded,
-              label: context.tr('Analysis')),
+            icon: Icons.pie_chart_outline_rounded,
+            selectedIcon: Icons.pie_chart_rounded,
+            label: context.tr('Analysis'),
+          ),
           FloatingNavItem(
-              icon: Icons.savings_outlined,
-              selectedIcon: Icons.savings_rounded,
-              label: context.tr('Budgets')),
+            icon: Icons.savings_outlined,
+            selectedIcon: Icons.savings_rounded,
+            label: context.tr('Budgets'),
+          ),
           FloatingNavItem(
-              icon: Icons.more_horiz_rounded,
-              selectedIcon: Icons.more_horiz_rounded,
-              label: context.tr('More')),
+            icon: Icons.more_horiz_rounded,
+            selectedIcon: Icons.more_horiz_rounded,
+            label: context.tr('More'),
+          ),
         ],
       ),
     );

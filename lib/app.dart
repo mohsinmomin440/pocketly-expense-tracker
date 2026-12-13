@@ -84,7 +84,10 @@ class _LockGateState extends State<LockGate> with WidgetsBindingObserver {
     return Stack(
       children: [
         // Keep the app alive underneath so state is not lost when locking.
-        Offstage(offstage: _locked, child: TickerMode(enabled: !_locked, child: widget.child)),
+        Offstage(
+          offstage: _locked,
+          child: TickerMode(enabled: !_locked, child: widget.child),
+        ),
         if (_locked)
           LockScreen(onUnlocked: () => setState(() => _locked = false)),
       ],

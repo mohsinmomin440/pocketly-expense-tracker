@@ -26,15 +26,18 @@ Pocketly: a private, offline expense tracker by Mohsinali Momin.
   Wrong-PIN lockouts grow (30 s, 1 min, 5 min, 15 min), survive restarts and
   cannot be skipped by changing the clock.
 - Dark mode, 8 accent colors, privacy mode (hide amounts), first day of week,
-  14 languages, 43 currencies, 6 date formats.
+  14 languages (all written fresh for Pocketly), 43 currencies, 6 date
+  formats.
+- "Open-source licenses" page under More → About.
 
 ### Design
 - Logo: a wallet with a card and a rising trend line, used for the launcher
   icon (adaptive on Android), splash, lock screen and website.
 - Animated startup: the wallet pops in, the card slides out, the trend line
   draws itself and the name fades up while data loads in the background.
-- Floating, frosted bottom navigation; the selected tab expands to show its
-  label and pages scroll underneath.
+- Floating, frosted bottom navigation with a compact highlight that fits
+  the selected tab's label; pages scroll underneath.
+- About card with the logo, version and developer credit.
 
 ### Privacy
 - No internet permission, no accounts, no analytics, no ads. All data stays

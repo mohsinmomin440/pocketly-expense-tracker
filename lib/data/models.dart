@@ -5,8 +5,10 @@ enum TxType {
   income,
   transfer;
 
-  static TxType parse(String? s) =>
-      TxType.values.firstWhere((t) => t.name == s, orElse: () => TxType.expense);
+  static TxType parse(String? s) => TxType.values.firstWhere(
+    (t) => t.name == s,
+    orElse: () => TxType.expense,
+  );
 }
 
 enum Frequency {
@@ -15,8 +17,10 @@ enum Frequency {
   monthly,
   yearly;
 
-  static Frequency parse(String? s) => Frequency.values
-      .firstWhere((f) => f.name == s, orElse: () => Frequency.monthly);
+  static Frequency parse(String? s) => Frequency.values.firstWhere(
+    (f) => f.name == s,
+    orElse: () => Frequency.monthly,
+  );
 }
 
 enum BudgetPeriod {
@@ -24,14 +28,16 @@ enum BudgetPeriod {
   monthly,
   yearly;
 
-  static BudgetPeriod parse(String? s) => BudgetPeriod.values
-      .firstWhere((p) => p.name == s, orElse: () => BudgetPeriod.monthly);
+  static BudgetPeriod parse(String? s) => BudgetPeriod.values.firstWhere(
+    (p) => p.name == s,
+    orElse: () => BudgetPeriod.monthly,
+  );
 
   PeriodType get periodType => switch (this) {
-        BudgetPeriod.weekly => PeriodType.week,
-        BudgetPeriod.monthly => PeriodType.month,
-        BudgetPeriod.yearly => PeriodType.year,
-      };
+    BudgetPeriod.weekly => PeriodType.week,
+    BudgetPeriod.monthly => PeriodType.month,
+    BudgetPeriod.yearly => PeriodType.year,
+  };
 }
 
 bool _b(Object? v) => v == 1 || v == true;
@@ -73,42 +79,41 @@ class TxCategory {
     bool? isDefault,
     int? sortOrder,
     bool? archived,
-  }) =>
-      TxCategory(
-        id: id ?? this.id,
-        name: name ?? this.name,
-        type: type ?? this.type,
-        parentId: parentId != null ? parentId() : this.parentId,
-        icon: icon ?? this.icon,
-        color: color ?? this.color,
-        isDefault: isDefault ?? this.isDefault,
-        sortOrder: sortOrder ?? this.sortOrder,
-        archived: archived ?? this.archived,
-      );
+  }) => TxCategory(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    type: type ?? this.type,
+    parentId: parentId != null ? parentId() : this.parentId,
+    icon: icon ?? this.icon,
+    color: color ?? this.color,
+    isDefault: isDefault ?? this.isDefault,
+    sortOrder: sortOrder ?? this.sortOrder,
+    archived: archived ?? this.archived,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'name': name,
-        'type': type.name,
-        'parent_id': parentId,
-        'icon': icon,
-        'color': color,
-        'is_default': isDefault ? 1 : 0,
-        'sort_order': sortOrder,
-        'archived': archived ? 1 : 0,
-      };
+    'id': id,
+    'name': name,
+    'type': type.name,
+    'parent_id': parentId,
+    'icon': icon,
+    'color': color,
+    'is_default': isDefault ? 1 : 0,
+    'sort_order': sortOrder,
+    'archived': archived ? 1 : 0,
+  };
 
   factory TxCategory.fromMap(Map<String, Object?> m) => TxCategory(
-        id: m['id'] as int?,
-        name: m['name'] as String,
-        type: TxType.parse(m['type'] as String?),
-        parentId: m['parent_id'] as int?,
-        icon: (m['icon'] as String?) ?? 'category',
-        color: (m['color'] as int?) ?? 0xFF90A4AE,
-        isDefault: _b(m['is_default']),
-        sortOrder: (m['sort_order'] as int?) ?? 0,
-        archived: _b(m['archived']),
-      );
+    id: m['id'] as int?,
+    name: m['name'] as String,
+    type: TxType.parse(m['type'] as String?),
+    parentId: m['parent_id'] as int?,
+    icon: (m['icon'] as String?) ?? 'category',
+    color: (m['color'] as int?) ?? 0xFF90A4AE,
+    isDefault: _b(m['is_default']),
+    sortOrder: (m['sort_order'] as int?) ?? 0,
+    archived: _b(m['archived']),
+  );
 }
 
 class Account {
@@ -142,39 +147,38 @@ class Account {
     bool? archived,
     int? sortOrder,
     bool? isDefault,
-  }) =>
-      Account(
-        id: id,
-        name: name ?? this.name,
-        icon: icon ?? this.icon,
-        color: color ?? this.color,
-        initialBalance: initialBalance ?? this.initialBalance,
-        archived: archived ?? this.archived,
-        sortOrder: sortOrder ?? this.sortOrder,
-        isDefault: isDefault ?? this.isDefault,
-      );
+  }) => Account(
+    id: id,
+    name: name ?? this.name,
+    icon: icon ?? this.icon,
+    color: color ?? this.color,
+    initialBalance: initialBalance ?? this.initialBalance,
+    archived: archived ?? this.archived,
+    sortOrder: sortOrder ?? this.sortOrder,
+    isDefault: isDefault ?? this.isDefault,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'name': name,
-        'icon': icon,
-        'color': color,
-        'initial_balance': initialBalance,
-        'archived': archived ? 1 : 0,
-        'sort_order': sortOrder,
-        'is_default': isDefault ? 1 : 0,
-      };
+    'id': id,
+    'name': name,
+    'icon': icon,
+    'color': color,
+    'initial_balance': initialBalance,
+    'archived': archived ? 1 : 0,
+    'sort_order': sortOrder,
+    'is_default': isDefault ? 1 : 0,
+  };
 
   factory Account.fromMap(Map<String, Object?> m) => Account(
-        id: m['id'] as int?,
-        name: m['name'] as String,
-        icon: (m['icon'] as String?) ?? 'wallet',
-        color: (m['color'] as int?) ?? 0xFF4F46E5,
-        initialBalance: (m['initial_balance'] as int?) ?? 0,
-        archived: _b(m['archived']),
-        sortOrder: (m['sort_order'] as int?) ?? 0,
-        isDefault: _b(m['is_default']),
-      );
+    id: m['id'] as int?,
+    name: m['name'] as String,
+    icon: (m['icon'] as String?) ?? 'wallet',
+    color: (m['color'] as int?) ?? 0xFF4F46E5,
+    initialBalance: (m['initial_balance'] as int?) ?? 0,
+    archived: _b(m['archived']),
+    sortOrder: (m['sort_order'] as int?) ?? 0,
+    isDefault: _b(m['is_default']),
+  );
 }
 
 class Txn {
@@ -204,10 +208,10 @@ class Txn {
 
   /// Signed effect on net worth (transfers are neutral).
   int get signedAmount => switch (type) {
-        TxType.income => amount,
-        TxType.expense => -amount,
-        TxType.transfer => 0,
-      };
+    TxType.income => amount,
+    TxType.expense => -amount,
+    TxType.transfer => 0,
+  };
 
   Txn copyWith({
     int? Function()? id,
@@ -219,43 +223,42 @@ class Txn {
     String? note,
     DateTime? date,
     int? Function()? recurringId,
-  }) =>
-      Txn(
-        id: id != null ? id() : this.id,
-        type: type ?? this.type,
-        amount: amount ?? this.amount,
-        categoryId: categoryId != null ? categoryId() : this.categoryId,
-        accountId: accountId ?? this.accountId,
-        toAccountId: toAccountId != null ? toAccountId() : this.toAccountId,
-        note: note ?? this.note,
-        date: date ?? this.date,
-        recurringId: recurringId != null ? recurringId() : this.recurringId,
-      );
+  }) => Txn(
+    id: id != null ? id() : this.id,
+    type: type ?? this.type,
+    amount: amount ?? this.amount,
+    categoryId: categoryId != null ? categoryId() : this.categoryId,
+    accountId: accountId ?? this.accountId,
+    toAccountId: toAccountId != null ? toAccountId() : this.toAccountId,
+    note: note ?? this.note,
+    date: date ?? this.date,
+    recurringId: recurringId != null ? recurringId() : this.recurringId,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'type': type.name,
-        'amount': amount,
-        'category_id': type == TxType.transfer ? null : categoryId,
-        'account_id': accountId,
-        'to_account_id': type == TxType.transfer ? toAccountId : null,
-        'note': note,
-        'date': date.millisecondsSinceEpoch,
-        'day': dayKey(date),
-        'recurring_id': recurringId,
-      };
+    'id': id,
+    'type': type.name,
+    'amount': amount,
+    'category_id': type == TxType.transfer ? null : categoryId,
+    'account_id': accountId,
+    'to_account_id': type == TxType.transfer ? toAccountId : null,
+    'note': note,
+    'date': date.millisecondsSinceEpoch,
+    'day': dayKey(date),
+    'recurring_id': recurringId,
+  };
 
   factory Txn.fromMap(Map<String, Object?> m) => Txn(
-        id: m['id'] as int?,
-        type: TxType.parse(m['type'] as String?),
-        amount: m['amount'] as int,
-        categoryId: m['category_id'] as int?,
-        accountId: m['account_id'] as int,
-        toAccountId: m['to_account_id'] as int?,
-        note: (m['note'] as String?) ?? '',
-        date: DateTime.fromMillisecondsSinceEpoch(m['date'] as int),
-        recurringId: m['recurring_id'] as int?,
-      );
+    id: m['id'] as int?,
+    type: TxType.parse(m['type'] as String?),
+    amount: m['amount'] as int,
+    categoryId: m['category_id'] as int?,
+    accountId: m['account_id'] as int,
+    toAccountId: m['to_account_id'] as int?,
+    note: (m['note'] as String?) ?? '',
+    date: DateTime.fromMillisecondsSinceEpoch(m['date'] as int),
+    recurringId: m['recurring_id'] as int?,
+  );
 }
 
 class Budget {
@@ -274,18 +277,18 @@ class Budget {
   final BudgetPeriod period;
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'category_id': categoryId,
-        'amount': amount,
-        'period': period.name,
-      };
+    'id': id,
+    'category_id': categoryId,
+    'amount': amount,
+    'period': period.name,
+  };
 
   factory Budget.fromMap(Map<String, Object?> m) => Budget(
-        id: m['id'] as int?,
-        categoryId: m['category_id'] as int?,
-        amount: m['amount'] as int,
-        period: BudgetPeriod.parse(m['period'] as String?),
-      );
+    id: m['id'] as int?,
+    categoryId: m['category_id'] as int?,
+    amount: m['amount'] as int,
+    period: BudgetPeriod.parse(m['period'] as String?),
+  );
 }
 
 class RecurringRule {
@@ -319,25 +322,21 @@ class RecurringRule {
   final DateTime? endDate;
   final bool active;
 
-  RecurringRule copyWith({
-    DateTime? nextDate,
-    bool? active,
-  }) =>
-      RecurringRule(
-        id: id,
-        type: type,
-        amount: amount,
-        categoryId: categoryId,
-        accountId: accountId,
-        toAccountId: toAccountId,
-        note: note,
-        frequency: frequency,
-        interval: interval,
-        startDate: startDate,
-        nextDate: nextDate ?? this.nextDate,
-        endDate: endDate,
-        active: active ?? this.active,
-      );
+  RecurringRule copyWith({DateTime? nextDate, bool? active}) => RecurringRule(
+    id: id,
+    type: type,
+    amount: amount,
+    categoryId: categoryId,
+    accountId: accountId,
+    toAccountId: toAccountId,
+    note: note,
+    frequency: frequency,
+    interval: interval,
+    startDate: startDate,
+    nextDate: nextDate ?? this.nextDate,
+    endDate: endDate,
+    active: active ?? this.active,
+  );
 
   /// Occurrence after [from], anchored on [startDate] so monthly rules on the
   /// 31st land on the last day of shorter months and then return to the 31st.
@@ -345,11 +344,21 @@ class RecurringRule {
     final step = interval < 1 ? 1 : interval;
     switch (frequency) {
       case Frequency.daily:
-        return DateTime(from.year, from.month, from.day + step, from.hour,
-            from.minute);
+        return DateTime(
+          from.year,
+          from.month,
+          from.day + step,
+          from.hour,
+          from.minute,
+        );
       case Frequency.weekly:
-        return DateTime(from.year, from.month, from.day + 7 * step, from.hour,
-            from.minute);
+        return DateTime(
+          from.year,
+          from.month,
+          from.day + 7 * step,
+          from.hour,
+          from.minute,
+        );
       case Frequency.monthly:
         return addMonths(from, step, anchorDay: startDate.day);
       case Frequency.yearly:
@@ -358,49 +367,49 @@ class RecurringRule {
   }
 
   Txn toTxn(DateTime date) => Txn(
-        type: type,
-        amount: amount,
-        categoryId: categoryId,
-        accountId: accountId,
-        toAccountId: toAccountId,
-        note: note,
-        date: date,
-        recurringId: id,
-      );
+    type: type,
+    amount: amount,
+    categoryId: categoryId,
+    accountId: accountId,
+    toAccountId: toAccountId,
+    note: note,
+    date: date,
+    recurringId: id,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'type': type.name,
-        'amount': amount,
-        'category_id': categoryId,
-        'account_id': accountId,
-        'to_account_id': toAccountId,
-        'note': note,
-        'frequency': frequency.name,
-        'interval': interval,
-        'start_date': startDate.millisecondsSinceEpoch,
-        'next_date': nextDate.millisecondsSinceEpoch,
-        'end_date': endDate?.millisecondsSinceEpoch,
-        'active': active ? 1 : 0,
-      };
+    'id': id,
+    'type': type.name,
+    'amount': amount,
+    'category_id': categoryId,
+    'account_id': accountId,
+    'to_account_id': toAccountId,
+    'note': note,
+    'frequency': frequency.name,
+    'interval': interval,
+    'start_date': startDate.millisecondsSinceEpoch,
+    'next_date': nextDate.millisecondsSinceEpoch,
+    'end_date': endDate?.millisecondsSinceEpoch,
+    'active': active ? 1 : 0,
+  };
 
   factory RecurringRule.fromMap(Map<String, Object?> m) => RecurringRule(
-        id: m['id'] as int?,
-        type: TxType.parse(m['type'] as String?),
-        amount: m['amount'] as int,
-        categoryId: m['category_id'] as int?,
-        accountId: m['account_id'] as int,
-        toAccountId: m['to_account_id'] as int?,
-        note: (m['note'] as String?) ?? '',
-        frequency: Frequency.parse(m['frequency'] as String?),
-        interval: (m['interval'] as int?) ?? 1,
-        startDate: DateTime.fromMillisecondsSinceEpoch(m['start_date'] as int),
-        nextDate: DateTime.fromMillisecondsSinceEpoch(m['next_date'] as int),
-        endDate: m['end_date'] == null
-            ? null
-            : DateTime.fromMillisecondsSinceEpoch(m['end_date'] as int),
-        active: _b(m['active']),
-      );
+    id: m['id'] as int?,
+    type: TxType.parse(m['type'] as String?),
+    amount: m['amount'] as int,
+    categoryId: m['category_id'] as int?,
+    accountId: m['account_id'] as int,
+    toAccountId: m['to_account_id'] as int?,
+    note: (m['note'] as String?) ?? '',
+    frequency: Frequency.parse(m['frequency'] as String?),
+    interval: (m['interval'] as int?) ?? 1,
+    startDate: DateTime.fromMillisecondsSinceEpoch(m['start_date'] as int),
+    nextDate: DateTime.fromMillisecondsSinceEpoch(m['next_date'] as int),
+    endDate: m['end_date'] == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(m['end_date'] as int),
+    active: _b(m['active']),
+  );
 }
 
 /// Filter for the transaction list & search.
@@ -448,14 +457,13 @@ class TxFilter {
     String? query,
     int? Function()? minAmount,
     int? Function()? maxAmount,
-  }) =>
-      TxFilter(
-        range: range != null ? range() : this.range,
-        types: types ?? this.types,
-        categoryIds: categoryIds ?? this.categoryIds,
-        accountIds: accountIds ?? this.accountIds,
-        query: query ?? this.query,
-        minAmount: minAmount != null ? minAmount() : this.minAmount,
-        maxAmount: maxAmount != null ? maxAmount() : this.maxAmount,
-      );
+  }) => TxFilter(
+    range: range != null ? range() : this.range,
+    types: types ?? this.types,
+    categoryIds: categoryIds ?? this.categoryIds,
+    accountIds: accountIds ?? this.accountIds,
+    query: query ?? this.query,
+    minAmount: minAmount != null ? minAmount() : this.minAmount,
+    maxAmount: maxAmount != null ? maxAmount() : this.maxAmount,
+  );
 }

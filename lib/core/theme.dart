@@ -46,15 +46,14 @@ class FinanceColors extends ThemeExtension<FinanceColors> {
     Color? incomeContainer,
     Color? expenseContainer,
     Color? warning,
-  }) =>
-      FinanceColors(
-        income: income ?? this.income,
-        expense: expense ?? this.expense,
-        transfer: transfer ?? this.transfer,
-        incomeContainer: incomeContainer ?? this.incomeContainer,
-        expenseContainer: expenseContainer ?? this.expenseContainer,
-        warning: warning ?? this.warning,
-      );
+  }) => FinanceColors(
+    income: income ?? this.income,
+    expense: expense ?? this.expense,
+    transfer: transfer ?? this.transfer,
+    incomeContainer: incomeContainer ?? this.incomeContainer,
+    expenseContainer: expenseContainer ?? this.expenseContainer,
+    warning: warning ?? this.warning,
+  );
 
   @override
   FinanceColors lerp(FinanceColors? other, double t) {
@@ -64,8 +63,11 @@ class FinanceColors extends ThemeExtension<FinanceColors> {
       expense: Color.lerp(expense, other.expense, t)!,
       transfer: Color.lerp(transfer, other.transfer, t)!,
       incomeContainer: Color.lerp(incomeContainer, other.incomeContainer, t)!,
-      expenseContainer:
-          Color.lerp(expenseContainer, other.expenseContainer, t)!,
+      expenseContainer: Color.lerp(
+        expenseContainer,
+        other.expenseContainer,
+        t,
+      )!,
       warning: Color.lerp(warning, other.warning, t)!,
     );
   }
@@ -118,7 +120,9 @@ ThemeData buildTheme(Brightness brightness, Color seed) {
       filled: true,
       fillColor: isDark ? scheme.surfaceContainerHigh : Colors.white,
       border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
+      ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     ),
     navigationBarTheme: NavigationBarThemeData(
@@ -126,12 +130,14 @@ ThemeData buildTheme(Brightness brightness, Color seed) {
       indicatorColor: scheme.primaryContainer,
       elevation: 0,
       labelTextStyle: WidgetStatePropertyAll(
-          const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+        const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+      ),
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       showDragHandle: true,
       shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
     ),
     chipTheme: ChipThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

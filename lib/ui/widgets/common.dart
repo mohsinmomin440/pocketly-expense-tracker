@@ -42,18 +42,23 @@ class _DataBuilderState<T> extends State<DataBuilder<T>> {
 
   void _reload(DataStore store) {
     final token = ++_token;
-    widget.load(store).then((v) {
-      if (!mounted || token != _token) return;
-      setState(() {
-        _data = v;
-        _hasData = true;
-        _error = null;
-      });
-    }, onError: (Object e, StackTrace st) {
-      debugPrint('DataBuilder error: $e\n$st');
-      if (!mounted || token != _token) return;
-      setState(() => _error = e);
-    });
+    widget
+        .load(store)
+        .then(
+          (v) {
+            if (!mounted || token != _token) return;
+            setState(() {
+              _data = v;
+              _hasData = true;
+              _error = null;
+            });
+          },
+          onError: (Object e, StackTrace st) {
+            debugPrint('DataBuilder error: $e\n$st');
+            if (!mounted || token != _token) return;
+            setState(() => _error = e);
+          },
+        );
   }
 
   @override
@@ -71,9 +76,11 @@ class _DataBuilderState<T> extends State<DataBuilder<T>> {
     if (!_hasData) {
       return widget.loading ??
           const Center(
-              child: Padding(
-                  padding: EdgeInsets.all(32),
-                  child: CircularProgressIndicator()));
+            child: Padding(
+              padding: EdgeInsets.all(32),
+              child: CircularProgressIndicator(),
+            ),
+          );
     }
     return widget.builder(context, _data as T);
   }
@@ -162,9 +169,11 @@ class CategoryAvatar extends StatelessWidget {
         color: color.withValues(alpha: dark ? 0.28 : 0.16),
         borderRadius: BorderRadius.circular(size * 0.32),
       ),
-      child: Icon(icon,
-          color: dark ? Color.lerp(color, Colors.white, 0.25) : color,
-          size: size * 0.52),
+      child: Icon(
+        icon,
+        color: dark ? Color.lerp(color, Colors.white, 0.25) : color,
+        size: size * 0.52,
+      ),
     );
   }
 }
@@ -197,15 +206,19 @@ class SectionCard extends StatelessWidget {
               Padding(
                 // Keep the title indented when the card body is edge-to-edge.
                 padding: EdgeInsets.only(
-                    bottom: 12,
-                    left: padding.left == 0 ? 16 : 0,
-                    right: padding.right == 0 ? 16 : 0),
+                  bottom: 12,
+                  left: padding.left == 0 ? 16 : 0,
+                  right: padding.right == 0 ? 16 : 0,
+                ),
                 child: Row(
                   children: [
                     Expanded(
-                      child: Text(title!,
-                          style: context.text.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w700)),
+                      child: Text(
+                        title!,
+                        style: context.text.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                     if (action != null)
                       InkWell(
@@ -213,11 +226,16 @@ class SectionCard extends StatelessWidget {
                         onTap: onAction,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 6, vertical: 2),
-                          child: Text(action!,
-                              style: TextStyle(
-                                  color: context.colors.primary,
-                                  fontWeight: FontWeight.w600)),
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          child: Text(
+                            action!,
+                            style: TextStyle(
+                              color: context.colors.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
                         ),
                       ),
                   ],
@@ -254,9 +272,11 @@ class EmptyState extends StatelessWidget {
         children: [
           Icon(icon, size: 56, color: context.colors.outlineVariant),
           const SizedBox(height: 12),
-          Text(message,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: context.colors.onSurfaceVariant)),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: context.colors.onSurfaceVariant),
+          ),
           if (action != null) ...[
             const SizedBox(height: 16),
             FilledButton.tonal(onPressed: onAction, child: Text(action!)),
@@ -269,7 +289,12 @@ class EmptyState extends StatelessWidget {
 
 /// One transaction row.
 class TxTile extends StatelessWidget {
-  const TxTile({super.key, required this.txn, this.onTap, this.showDate = false});
+  const TxTile({
+    super.key,
+    required this.txn,
+    this.onTap,
+    this.showDate = false,
+  });
 
   final Txn txn;
   final VoidCallback? onTap;
@@ -288,7 +313,9 @@ class TxTile extends StatelessWidget {
     if (txn.type == TxType.transfer) {
       title = l10n.tr('Transfer');
       avatar = CategoryAvatar(
-          icon: Icons.swap_horiz_rounded, color: context.finance.transfer);
+        icon: Icons.swap_horiz_rounded,
+        color: context.finance.transfer,
+      );
     } else {
       title = store.categoryName(l10n, cat);
       avatar = CategoryAvatar.of(cat);
@@ -307,10 +334,12 @@ class TxTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       leading: avatar,
-      title: Text(title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontWeight: FontWeight.w600)),
+      title: Text(
+        title,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: const TextStyle(fontWeight: FontWeight.w600),
+      ),
       subtitle: Text(
         sub.isEmpty ? when : sub.join(' · '),
         maxLines: 1,
@@ -320,17 +349,26 @@ class TxTile extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          AmountText(txn.amount,
-              type: txn.type,
-              signed: true,
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+          AmountText(
+            txn.amount,
+            type: txn.type,
+            signed: true,
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+          ),
           if (sub.isNotEmpty)
-            Text(when,
-                style: TextStyle(
-                    fontSize: 12, color: context.colors.onSurfaceVariant)),
+            Text(
+              when,
+              style: TextStyle(
+                fontSize: 12,
+                color: context.colors.onSurfaceVariant,
+              ),
+            ),
           if (txn.recurringId != null)
-            Icon(Icons.repeat_rounded,
-                size: 14, color: context.colors.onSurfaceVariant),
+            Icon(
+              Icons.repeat_rounded,
+              size: 14,
+              color: context.colors.onSurfaceVariant,
+            ),
         ],
       ),
     );
@@ -394,8 +432,9 @@ class PeriodBar extends StatelessWidget {
           children: [
             IconButton(
               tooltip: context.tr('Previous'),
-              onPressed:
-                  period.canShift ? () => onChanged(period.shift(-1)) : null,
+              onPressed: period.canShift
+                  ? () => onChanged(period.shift(-1))
+                  : null,
               icon: const Icon(Icons.chevron_left_rounded),
             ),
             Expanded(
@@ -412,14 +451,17 @@ class PeriodBar extends StatelessWidget {
                           ? null
                           : DateTimeRange(
                               start: period.start,
-                              end: dayBefore(period.end)),
+                              end: dayBefore(period.end),
+                            ),
                     );
                     if (r != null) {
-                      onChanged(Period.custom(r.start, r.end, firstWeekday: fw));
+                      onChanged(
+                        Period.custom(r.start, r.end, firstWeekday: fw),
+                      );
                     }
                   } else {
-                    final anchor = period.type == PeriodType.all ||
-                            period.containsToday
+                    final anchor =
+                        period.type == PeriodType.all || period.containsToday
                         ? DateTime.now()
                         : period.start;
                     onChanged(Period.of(t, anchor, firstWeekday: fw));
@@ -428,7 +470,10 @@ class PeriodBar extends StatelessWidget {
                 itemBuilder: (_) => [
                   for (final (t, l) in types)
                     CheckedPopupMenuItem(
-                        value: t, checked: period.type == t, child: Text(context.tr(l))),
+                      value: t,
+                      checked: period.type == t,
+                      child: Text(context.tr(l)),
+                    ),
                 ],
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
@@ -440,7 +485,9 @@ class PeriodBar extends StatelessWidget {
                           label(context, period),
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontWeight: FontWeight.w700, fontSize: 16),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 4),
@@ -452,8 +499,9 @@ class PeriodBar extends StatelessWidget {
             ),
             IconButton(
               tooltip: context.tr('Next'),
-              onPressed:
-                  period.canShift ? () => onChanged(period.shift(1)) : null,
+              onPressed: period.canShift
+                  ? () => onChanged(period.shift(1))
+                  : null,
               icon: const Icon(Icons.chevron_right_rounded),
             ),
           ],
@@ -477,13 +525,15 @@ Future<bool> confirm(
       content: Text(message),
       actions: [
         TextButton(
-            onPressed: () => Navigator.pop(ctx, false),
-            child: Text(ctx.tr('Cancel'))),
+          onPressed: () => Navigator.pop(ctx, false),
+          child: Text(ctx.tr('Cancel')),
+        ),
         FilledButton(
           style: destructive
               ? FilledButton.styleFrom(
                   backgroundColor: Theme.of(ctx).colorScheme.error,
-                  foregroundColor: Theme.of(ctx).colorScheme.onError)
+                  foregroundColor: Theme.of(ctx).colorScheme.onError,
+                )
               : null,
           onPressed: () => Navigator.pop(ctx, true),
           child: Text(confirmLabel),
@@ -494,16 +544,22 @@ Future<bool> confirm(
   return ok ?? false;
 }
 
-void showSnack(BuildContext context, String message,
-    {String? actionLabel, VoidCallback? onAction}) {
+void showSnack(
+  BuildContext context,
+  String message, {
+  String? actionLabel,
+  VoidCallback? onAction,
+}) {
   final m = ScaffoldMessenger.of(context);
   m.hideCurrentSnackBar();
-  m.showSnackBar(SnackBar(
-    content: Text(message),
-    action: actionLabel == null
-        ? null
-        : SnackBarAction(label: actionLabel, onPressed: onAction ?? () {}),
-  ));
+  m.showSnackBar(
+    SnackBar(
+      content: Text(message),
+      action: actionLabel == null
+          ? null
+          : SnackBarAction(label: actionLabel, onPressed: onAction ?? () {}),
+    ),
+  );
 }
 
 /// Day header for grouped lists: "Today", "Yesterday" or a date.

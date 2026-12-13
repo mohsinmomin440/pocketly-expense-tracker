@@ -32,10 +32,14 @@ class _StartupAppState extends State<StartupApp> with TickerProviderStateMixin {
   static const _introDuration = Duration(milliseconds: 1500);
   static const _exitDuration = Duration(milliseconds: 550);
 
-  late final AnimationController _intro =
-      AnimationController(vsync: this, duration: _introDuration);
-  late final AnimationController _exit =
-      AnimationController(vsync: this, duration: _exitDuration);
+  late final AnimationController _intro = AnimationController(
+    vsync: this,
+    duration: _introDuration,
+  );
+  late final AnimationController _exit = AnimationController(
+    vsync: this,
+    duration: _exitDuration,
+  );
 
   _Boot? _boot;
   Object? _error;
@@ -48,8 +52,8 @@ class _StartupAppState extends State<StartupApp> with TickerProviderStateMixin {
   }
 
   Future<void> _start() async {
-    final reduceMotion = ui.PlatformDispatcher.instance.accessibilityFeatures
-        .disableAnimations;
+    final reduceMotion =
+        ui.PlatformDispatcher.instance.accessibilityFeatures.disableAnimations;
     final introDone = reduceMotion
         ? Future<void>.value()
         : _intro.forward().orCancel.catchError((_) {});
@@ -177,7 +181,8 @@ class _Splash extends StatelessWidget {
                     scale: 1 + 0.25 * out,
                     child: SizedBox(
                       width: 130,
-                      height: 130 *
+                      height:
+                          130 *
                           LogoMarkPainter.designSize.height /
                           LogoMarkPainter.designSize.width,
                       child: CustomPaint(painter: LogoMarkPainter(progress: t)),

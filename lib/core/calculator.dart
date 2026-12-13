@@ -67,7 +67,9 @@ class Calculator {
         if (ch == ' ' || ch == ',') continue;
         if (operators.contains(ch)) {
           // Leading minus belongs to the number.
-          if (ch == '-' && buf.isEmpty && (tokens.isEmpty || tokens.last is String)) {
+          if (ch == '-' &&
+              buf.isEmpty &&
+              (tokens.isEmpty || tokens.last is String)) {
             buf.write('-');
             continue;
           }

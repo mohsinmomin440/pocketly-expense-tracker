@@ -31,11 +31,15 @@ class BackupService {
   Future<void> shareBackup() async {
     final data = await store.repo.exportAll();
     final file = await _write(
-        'pocketly_backup_$_stamp.json', const JsonEncoder.withIndent(' ').convert(data));
-    await SharePlus.instance.share(ShareParams(
-      files: [XFile(file.path, mimeType: 'application/json')],
-      subject: 'Pocketly backup',
-    ));
+      'pocketly_backup_$_stamp.json',
+      const JsonEncoder.withIndent(' ').convert(data),
+    );
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path, mimeType: 'application/json')],
+        subject: 'Pocketly backup',
+      ),
+    );
   }
 
   /// Lets the user pick a backup file. Returns parsed data, or null if
@@ -50,15 +54,33 @@ class BackupService {
   }
 
   /// CSV of transactions in [range] (or all), readable in Excel/Sheets.
-  Future<void> shareCsv(L10n l10n, MoneyFormatter money, {TxFilter? filter}) async {
+  Future<void> shareCsv(
+    L10n l10n,
+    MoneyFormatter money, {
+    TxFilter? filter,
+  }) async {
     final rows = <List<String>>[
-      ['Date', 'Time', 'Type', 'Category', 'Account', 'To account', 'Amount', 'Currency', 'Note'],
+      [
+        'Date',
+        'Time',
+        'Type',
+        'Category',
+        'Account',
+        'To account',
+        'Amount',
+        'Currency',
+        'Note',
+      ],
     ];
     const page = 1000;
     var offset = 0;
     final f = filter ?? const TxFilter();
     while (true) {
-      final txns = await store.repo.transactions(f, limit: page, offset: offset);
+      final txns = await store.repo.transactions(
+        f,
+        limit: page,
+        offset: offset,
+      );
       for (final t in txns) {
         rows.add([
           DateFormat('yyyy-MM-dd').format(t.date),
@@ -84,10 +106,12 @@ class BackupService {
     final csv = rows.map((r) => r.map(_csvCell).join(',')).join('\r\n');
     // BOM so Excel opens UTF-8 (Hindi, Japanese, ...) correctly.
     final file = await _write('pocketly_transactions_$_stamp.csv', '﻿$csv');
-    await SharePlus.instance.share(ShareParams(
-      files: [XFile(file.path, mimeType: 'text/csv')],
-      subject: 'Pocketly transactions',
-    ));
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path, mimeType: 'text/csv')],
+        subject: 'Pocketly transactions',
+      ),
+    );
   }
 
   static String _csvCell(String v) {

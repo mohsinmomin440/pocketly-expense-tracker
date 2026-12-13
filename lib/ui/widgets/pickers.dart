@@ -19,15 +19,18 @@ Future<int?> pickCategory(BuildContext context, TxType type, {int? selected}) {
       expand: false,
       initialChildSize: 0.75,
       maxChildSize: 0.95,
-      builder: (ctx, scroll) => _CategorySheet(
-          type: type, selected: selected, controller: scroll),
+      builder: (ctx, scroll) =>
+          _CategorySheet(type: type, selected: selected, controller: scroll),
     ),
   );
 }
 
 class _CategorySheet extends StatefulWidget {
-  const _CategorySheet(
-      {required this.type, required this.selected, required this.controller});
+  const _CategorySheet({
+    required this.type,
+    required this.selected,
+    required this.controller,
+  });
   final TxType type;
   final int? selected;
   final ScrollController controller;
@@ -54,53 +57,61 @@ class _CategorySheetState extends State<_CategorySheet> {
       final visibleKids = kids.where(match).toList();
       if (!match(p) && visibleKids.isEmpty) continue;
       final kidsToShow = match(p) ? kids : visibleKids;
-      rows.add(Padding(
-        padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTap: () => Navigator.pop(context, p.id),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
-                child: Row(
-                  children: [
-                    CategoryAvatar.of(p, size: 40),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(store.categoryName(l10n, p),
+      rows.add(
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => Navigator.pop(context, p.id),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    children: [
+                      CategoryAvatar.of(p, size: 40),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          store.categoryName(l10n, p),
                           style: const TextStyle(
-                              fontWeight: FontWeight.w700, fontSize: 15)),
-                    ),
-                    if (widget.selected == p.id)
-                      Icon(Icons.check_circle_rounded,
-                          color: context.colors.primary),
-                  ],
-                ),
-              ),
-            ),
-            if (kidsToShow.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(left: 52, top: 4),
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final c in kidsToShow)
-                      ChoiceChip(
-                            showCheckmark: false,
-                        avatar: Icon(iconFor(c.icon), size: 18),
-                        label: Text(store.categoryName(l10n, c)),
-                        selected: widget.selected == c.id,
-                        onSelected: (_) => Navigator.pop(context, c.id),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 15,
+                          ),
+                        ),
                       ),
-                  ],
+                      if (widget.selected == p.id)
+                        Icon(
+                          Icons.check_circle_rounded,
+                          color: context.colors.primary,
+                        ),
+                    ],
+                  ),
                 ),
               ),
-          ],
+              if (kidsToShow.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(left: 52, top: 4),
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final c in kidsToShow)
+                        ChoiceChip(
+                          showCheckmark: false,
+                          avatar: Icon(iconFor(c.icon), size: 18),
+                          label: Text(store.categoryName(l10n, c)),
+                          selected: widget.selected == c.id,
+                          onSelected: (_) => Navigator.pop(context, c.id),
+                        ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
         ),
-      ));
+      );
     }
 
     return Column(
@@ -124,10 +135,11 @@ class _CategorySheetState extends State<_CategorySheet> {
                 tooltip: context.tr('Edit categories'),
                 icon: const Icon(Icons.tune_rounded),
                 onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) =>
-                            CategoriesScreen(initialType: widget.type))),
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => CategoriesScreen(initialType: widget.type),
+                  ),
+                ),
               ),
             ],
           ),
@@ -139,8 +151,9 @@ class _CategorySheetState extends State<_CategorySheet> {
               ...rows,
               if (rows.isEmpty)
                 EmptyState(
-                    icon: Icons.search_off_rounded,
-                    message: context.tr('No categories found')),
+                  icon: Icons.search_off_rounded,
+                  message: context.tr('No categories found'),
+                ),
               const SizedBox(height: 24),
             ],
           ),
@@ -150,8 +163,12 @@ class _CategorySheetState extends State<_CategorySheet> {
   }
 }
 
-Future<int?> pickAccount(BuildContext context,
-    {int? selected, int? exclude, String? title}) {
+Future<int?> pickAccount(
+  BuildContext context, {
+  int? selected,
+  int? exclude,
+  String? title,
+}) {
   return showModalBottomSheet<int>(
     context: context,
     useSafeArea: true,
@@ -159,8 +176,9 @@ Future<int?> pickAccount(BuildContext context,
     builder: (ctx) {
       final store = ctx.read<DataStore>();
       final l10n = ctx.l10n;
-      final accounts =
-          store.activeAccounts.where((a) => a.id != exclude).toList();
+      final accounts = store.activeAccounts
+          .where((a) => a.id != exclude)
+          .toList();
       return SafeArea(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -177,11 +195,16 @@ Future<int?> pickAccount(BuildContext context,
                   for (final a in accounts)
                     ListTile(
                       leading: CategoryAvatar(
-                          icon: iconFor(a.icon), color: Color(a.color), size: 40),
+                        icon: iconFor(a.icon),
+                        color: Color(a.color),
+                        size: 40,
+                      ),
                       title: Text(store.accountName(l10n, a)),
                       trailing: a.id == selected
-                          ? Icon(Icons.check_circle_rounded,
-                              color: ctx.colors.primary)
+                          ? Icon(
+                              Icons.check_circle_rounded,
+                              color: ctx.colors.primary,
+                            )
                           : null,
                       onTap: () => Navigator.pop(ctx, a.id),
                     ),
@@ -197,8 +220,12 @@ Future<int?> pickAccount(BuildContext context,
 }
 
 class IconGridPicker extends StatelessWidget {
-  const IconGridPicker(
-      {super.key, required this.selected, required this.color, required this.onChanged});
+  const IconGridPicker({
+    super.key,
+    required this.selected,
+    required this.color,
+    required this.onChanged,
+  });
   final String selected;
   final Color color;
   final ValueChanged<String> onChanged;
@@ -220,13 +247,19 @@ class IconGridPicker extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 color: e.key == selected
                     ? color.withValues(alpha: 0.25)
-                    : context.colors.surfaceContainerHighest.withValues(alpha: 0.5),
+                    : context.colors.surfaceContainerHighest.withValues(
+                        alpha: 0.5,
+                      ),
                 border: e.key == selected
                     ? Border.all(color: color, width: 2)
                     : null,
               ),
-              child: Icon(e.value,
-                  color: e.key == selected ? color : context.colors.onSurfaceVariant),
+              child: Icon(
+                e.value,
+                color: e.key == selected
+                    ? color
+                    : context.colors.onSurfaceVariant,
+              ),
             ),
           ),
       ],
@@ -235,8 +268,12 @@ class IconGridPicker extends StatelessWidget {
 }
 
 class ColorRowPicker extends StatelessWidget {
-  const ColorRowPicker(
-      {super.key, required this.selected, required this.onChanged, this.colors = kPalette});
+  const ColorRowPicker({
+    super.key,
+    required this.selected,
+    required this.onChanged,
+    this.colors = kPalette,
+  });
   final int selected;
   final ValueChanged<int> onChanged;
   final List<int> colors;
@@ -261,7 +298,11 @@ class ColorRowPicker extends StatelessWidget {
                     : null,
               ),
               child: c == selected
-                  ? const Icon(Icons.check_rounded, color: Colors.white, size: 20)
+                  ? const Icon(
+                      Icons.check_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    )
                   : null,
             ),
           ),

@@ -32,30 +32,41 @@ class MoreScreen extends StatelessWidget {
     final lang = kLanguages.firstWhere((x) => x.code == s.locale.languageCode);
 
     Widget group(String title, List<Widget> tiles) => Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-                child: Text(l10n.tr(title),
-                    style: TextStyle(
-                        fontWeight: FontWeight.w700, color: context.colors.primary)),
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+            child: Text(
+              l10n.tr(title),
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                color: context.colors.primary,
               ),
-              Card(child: Column(children: tiles)),
-            ],
+            ),
           ),
-        );
+          Card(child: Column(children: tiles)),
+        ],
+      ),
+    );
 
-    Widget tile(IconData icon, String title,
-            {String? subtitle, VoidCallback? onTap, Widget? trailing, Color? color}) =>
-        ListTile(
-          leading: Icon(icon, color: color),
-          title: Text(l10n.tr(title), style: TextStyle(color: color)),
-          subtitle: subtitle == null ? null : Text(subtitle),
-          trailing: trailing ?? (onTap == null ? null : const Icon(Icons.chevron_right_rounded)),
-          onTap: onTap,
-        );
+    Widget tile(
+      IconData icon,
+      String title, {
+      String? subtitle,
+      VoidCallback? onTap,
+      Widget? trailing,
+      Color? color,
+    }) => ListTile(
+      leading: Icon(icon, color: color),
+      title: Text(l10n.tr(title), style: TextStyle(color: color)),
+      subtitle: subtitle == null ? null : Text(subtitle),
+      trailing:
+          trailing ??
+          (onTap == null ? null : const Icon(Icons.chevron_right_rounded)),
+      onTap: onTap,
+    );
 
     void push(Widget w) =>
         Navigator.push(context, MaterialPageRoute(builder: (_) => w));
@@ -63,36 +74,70 @@ class MoreScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tr('More'))),
       body: ListView(
-        padding: EdgeInsets.fromLTRB(16, 4, 16, navClearance(context, fab: false)),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          4,
+          16,
+          navClearance(context, fab: false),
+        ),
         children: [
           group('Manage', [
-            tile(Icons.account_balance_wallet_rounded, 'Accounts',
-                onTap: () => push(const AccountsScreen())),
-            tile(Icons.category_rounded, 'Categories',
-                onTap: () => push(const CategoriesScreen())),
-            tile(Icons.repeat_rounded, 'Recurring transactions',
-                onTap: () => push(const RecurringScreen())),
+            tile(
+              Icons.account_balance_wallet_rounded,
+              'Accounts',
+              onTap: () => push(const AccountsScreen()),
+            ),
+            tile(
+              Icons.category_rounded,
+              'Categories',
+              onTap: () => push(const CategoriesScreen()),
+            ),
+            tile(
+              Icons.repeat_rounded,
+              'Recurring transactions',
+              onTap: () => push(const RecurringScreen()),
+            ),
           ]),
           group('Preferences', [
-            tile(Icons.language_rounded, 'Language',
-                subtitle: '${lang.flag}  ${lang.name}', onTap: () => _pickLanguage(context)),
-            tile(Icons.payments_rounded, 'Currency',
-                subtitle: '${s.currencyCode} (${s.money.symbol})',
-                onTap: () => _pickCurrency(context)),
-            tile(Icons.event_rounded, 'Date format',
-                subtitle: DateFormat(s.dateFormat, s.locale.languageCode).format(DateTime.now()),
-                onTap: () => _pickDateFormat(context)),
-            tile(Icons.view_week_rounded, 'First day of week',
-                subtitle: DateFormat.EEEE(s.locale.languageCode)
-                    .format(DateTime(2024, 1, s.firstWeekday)), // 2024-01-01 is a Monday
-                onTap: () => _pickFirstDay(context)),
-            tile(Icons.brightness_6_rounded, 'Theme',
-                subtitle: l10n.tr(switch (s.themeMode) {
-                  ThemeMode.system => 'System default',
-                  ThemeMode.light => 'Light',
-                  ThemeMode.dark => 'Dark',
-                }),
-                onTap: () => _pickTheme(context)),
+            tile(
+              Icons.language_rounded,
+              'Language',
+              subtitle: '${lang.flag}  ${lang.name}',
+              onTap: () => _pickLanguage(context),
+            ),
+            tile(
+              Icons.payments_rounded,
+              'Currency',
+              subtitle: '${s.currencyCode} (${s.money.symbol})',
+              onTap: () => _pickCurrency(context),
+            ),
+            tile(
+              Icons.event_rounded,
+              'Date format',
+              subtitle: DateFormat(
+                s.dateFormat,
+                s.locale.languageCode,
+              ).format(DateTime.now()),
+              onTap: () => _pickDateFormat(context),
+            ),
+            tile(
+              Icons.view_week_rounded,
+              'First day of week',
+              subtitle: DateFormat.EEEE(s.locale.languageCode).format(
+                DateTime(2024, 1, s.firstWeekday),
+              ), // 2024-01-01 is a Monday
+              onTap: () => _pickFirstDay(context),
+            ),
+            tile(
+              Icons.brightness_6_rounded,
+              'Theme',
+              subtitle: l10n.tr(switch (s.themeMode) {
+                ThemeMode.system => 'System default',
+                ThemeMode.light => 'Light',
+                ThemeMode.dark => 'Dark',
+              }),
+              onTap: () => _pickTheme(context),
+            ),
             ListTile(
               leading: const Icon(Icons.palette_rounded),
               title: Text(l10n.tr('Accent color')),
@@ -109,7 +154,11 @@ class MoreScreen extends StatelessWidget {
                           radius: 14,
                           backgroundColor: Color(c),
                           child: s.accent.toARGB32() == c
-                              ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
+                              ? const Icon(
+                                  Icons.check_rounded,
+                                  size: 16,
+                                  color: Colors.white,
+                                )
                               : null,
                         ),
                       ),
@@ -125,14 +174,20 @@ class MoreScreen extends StatelessWidget {
               value: s.hasPasscode,
               onChanged: (v) async {
                 if (v) {
-                  final ok = await Navigator.push<bool>(context,
-                      MaterialPageRoute(builder: (_) => const PasscodeSetupScreen()));
+                  final ok = await Navigator.push<bool>(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const PasscodeSetupScreen(),
+                    ),
+                  );
                   if (ok == true && context.mounted) {
-                    showSnack(context, l10n.tr('Passcode has been enabled'));
+                    showSnack(context, l10n.tr('App lock turned on'));
                   }
                 } else {
                   await s.setPasscode(null);
-                  if (context.mounted) showSnack(context, l10n.tr('Passcode has been disabled'));
+                  if (context.mounted) {
+                    showSnack(context, l10n.tr('App lock turned off'));
+                  }
                 }
               },
             ),
@@ -144,11 +199,17 @@ class MoreScreen extends StatelessWidget {
                 onChanged: (v) async {
                   if (v) {
                     final auth = LocalAuthentication();
-                    final supported = await auth.isDeviceSupported() &&
+                    final supported =
+                        await auth.isDeviceSupported() &&
                         await auth.canCheckBiometrics;
                     if (!supported) {
                       if (context.mounted) {
-                        showSnack(context, l10n.tr('Biometrics are not available on this device'));
+                        showSnack(
+                          context,
+                          l10n.tr(
+                            'Biometrics are not available on this device',
+                          ),
+                        );
                       }
                       return;
                     }
@@ -164,64 +225,129 @@ class MoreScreen extends StatelessWidget {
             ),
           ]),
           group('Data', [
-            tile(Icons.table_view_rounded, 'Export to CSV (Excel)', onTap: () async {
-              try {
-                await BackupService(context.read<DataStore>()).shareCsv(l10n, s.money);
-              } catch (e) {
-                if (context.mounted) showSnack(context, '${l10n.tr('Export failed')}: $e');
-              }
-            }),
-            tile(Icons.backup_rounded, 'Back up data', subtitle: l10n.tr('Save a backup file to Drive, email or your phone'),
-                onTap: () async {
-              try {
-                await BackupService(context.read<DataStore>()).shareBackup();
-              } catch (e) {
-                if (context.mounted) showSnack(context, '${l10n.tr('Backup failed')}: $e');
-              }
-            }),
-            tile(Icons.restore_rounded, 'Restore from backup', onTap: () => _restore(context)),
+            tile(
+              Icons.table_view_rounded,
+              'Export to CSV (Excel)',
+              onTap: () async {
+                try {
+                  await BackupService(context.read<DataStore>())
+                      .shareCsv(l10n, s.money);
+                } catch (e) {
+                  if (context.mounted) {
+                    showSnack(context, '${l10n.tr('Export failed')}: $e');
+                  }
+                }
+              },
+            ),
+            tile(
+              Icons.backup_rounded,
+              'Back up data',
+              subtitle: l10n.tr(
+                'Save a backup file to Drive, email or your phone',
+              ),
+              onTap: () async {
+                try {
+                  await BackupService(context.read<DataStore>()).shareBackup();
+                } catch (e) {
+                  if (context.mounted) {
+                    showSnack(context, '${l10n.tr('Backup failed')}: $e');
+                  }
+                }
+              },
+            ),
+            tile(
+              Icons.restore_rounded,
+              'Restore from backup',
+              onTap: () => _restore(context),
+            ),
           ]),
           group('Danger zone', [
-            tile(Icons.restart_alt_rounded, 'Reset All Categories',
-                color: context.colors.error, onTap: () async {
-              final ok = await confirm(context,
-                  title: l10n.tr('Please Confirm'),
+            tile(
+              Icons.restart_alt_rounded,
+              'Restore default categories',
+              color: context.colors.error,
+              onTap: () async {
+                final ok = await confirm(
+                  context,
+                  title: l10n.tr('Are you sure?'),
                   message: l10n.tr(
-                      'Restore the default categories? Your transactions are kept and re-assigned by name; custom categories are removed.'),
+                    'Restore the default categories? Your transactions are kept and re-assigned by name; custom categories are removed.',
+                  ),
                   confirmLabel: l10n.tr('Reset'),
-                  destructive: true);
-              if (!ok || !context.mounted) return;
-              await context.read<DataStore>().resetCategories();
-              if (context.mounted) showSnack(context, l10n.tr('Categories have been reset'));
-            }),
-            tile(Icons.delete_forever_rounded, 'Delete All Data',
-                color: context.colors.error, onTap: () async {
-              final ok = await confirm(context,
-                  title: l10n.tr('Please Confirm'),
+                  destructive: true,
+                );
+                if (!ok || !context.mounted) return;
+                await context.read<DataStore>().resetCategories();
+                if (context.mounted) {
+                  showSnack(context, l10n.tr('Default categories restored'));
+                }
+              },
+            ),
+            tile(
+              Icons.delete_forever_rounded,
+              'Erase all data',
+              color: context.colors.error,
+              onTap: () async {
+                final ok = await confirm(
+                  context,
+                  title: l10n.tr('Are you sure?'),
                   message: l10n.tr(
-                      'Deleted data can not be recovered. Are you sure you want to delete all data?'),
+                    'This permanently erases every transaction, account, budget and category. It can\'t be undone.',
+                  ),
                   confirmLabel: l10n.tr('Delete'),
-                  destructive: true);
-              if (!ok || !context.mounted) return;
-              await context.read<DataStore>().deleteAllData();
-              if (context.mounted) showSnack(context, l10n.tr('All data has been deleted'));
-            }),
+                  destructive: true,
+                );
+                if (!ok || !context.mounted) return;
+                await context.read<DataStore>().deleteAllData();
+                if (context.mounted) {
+                  showSnack(context, l10n.tr('All data erased'));
+                }
+              },
+            ),
           ]),
           group('About', [
-            tile(Icons.share_rounded, 'Share Friends', onTap: () {
-              SharePlus.instance.share(ShareParams(
-                text: '${l10n.tr('Track your money with Pocketly')}\n'
-                    '$kPlayStoreUrl',
-              ));
-            }),
+            tile(
+              Icons.share_rounded,
+              'Share Pocketly',
+              onTap: () {
+                SharePlus.instance.share(
+                  ShareParams(
+                    text:
+                        '${l10n.tr('Track your money with Pocketly')}\n'
+                        '$kPlayStoreUrl',
+                  ),
+                );
+              },
+            ),
             // Android only until the app has its own App Store id (iOS needs it).
             if (defaultTargetPlatform == TargetPlatform.android)
-              tile(Icons.star_rounded, 'Rate App', onTap: () {
-                InAppReview.instance.openStoreListing();
-              }),
-            tile(Icons.privacy_tip_outlined, 'Privacy policy',
-                trailing: const Icon(Icons.open_in_new_rounded, size: 20),
-                onTap: () => _openLink(context, kPrivacyPolicyUrl)),
+              tile(
+                Icons.star_rounded,
+                'Rate Pocketly',
+                onTap: () {
+                  InAppReview.instance.openStoreListing();
+                },
+              ),
+            tile(
+              Icons.privacy_tip_outlined,
+              'Privacy policy',
+              trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+              onTap: () => _openLink(context, kPrivacyPolicyUrl),
+            ),
+            tile(
+              Icons.description_outlined,
+              'Open-source licenses',
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: kAppName,
+                applicationVersion: kAppVersion,
+                applicationIcon: const Padding(
+                  padding: EdgeInsets.all(12),
+                  child: AppLogo(size: 64),
+                ),
+                applicationLegalese: '© 2026 $kDeveloperName. MIT License.',
+              ),
+            ),
           ]),
           const _Credits(),
         ],
@@ -231,8 +357,10 @@ class MoreScreen extends StatelessWidget {
 
   /// Opens [url] in the browser.
   static Future<void> _openLink(BuildContext context, String url) async {
-    final ok = await launchUrl(Uri.parse(url),
-        mode: LaunchMode.externalApplication);
+    final ok = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
     if (!ok && context.mounted) {
       showSnack(context, context.tr('Could not open the link'));
     }
@@ -246,25 +374,36 @@ class MoreScreen extends StatelessWidget {
       final data = await service.pickBackup();
       if (data == null || !context.mounted) return;
       final txCount = (data['transactions'] as List?)?.length ?? 0;
-      final ok = await confirm(context,
-          title: l10n.tr('Restore from backup'),
-          message: l10n.tr(
-              'Replace all current data with this backup ({n} transactions)? This cannot be undone.',
-              {'n': txCount}),
-          confirmLabel: l10n.tr('Restore'),
-          destructive: true);
+      final ok = await confirm(
+        context,
+        title: l10n.tr('Restore from backup'),
+        message: l10n.tr(
+          'Replace all current data with this backup ({n} transactions)? This cannot be undone.',
+          {'n': txCount},
+        ),
+        confirmLabel: l10n.tr('Restore'),
+        destructive: true,
+      );
       if (!ok) return;
       await store.importBackup(data);
       if (context.mounted) showSnack(context, l10n.tr('Backup restored'));
     } on FormatException {
-      if (context.mounted) showSnack(context, l10n.tr('This file is not a valid Pocketly backup'));
+      if (context.mounted) {
+        showSnack(context, l10n.tr('This file is not a valid Pocketly backup'));
+      }
     } catch (e) {
-      if (context.mounted) showSnack(context, '${l10n.tr('Restore failed')}: $e');
+      if (context.mounted) {
+        showSnack(context, '${l10n.tr('Restore failed')}: $e');
+      }
     }
   }
 
-  Future<T?> _choose<T>(BuildContext context, String title, List<(T, Widget)> options,
-      T current) {
+  Future<T?> _choose<T>(
+    BuildContext context,
+    String title,
+    List<(T, Widget)> options,
+    T current,
+  ) {
     return showModalBottomSheet<T>(
       context: context,
       isScrollControlled: true,
@@ -275,7 +414,12 @@ class MoreScreen extends StatelessWidget {
         maxChildSize: 0.95,
         builder: (ctx, scroll) => Column(
           children: [
-            Text(ctx.tr(title), style: ctx.text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            Text(
+              ctx.tr(title),
+              style: ctx.text.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
             const SizedBox(height: 8),
             Expanded(
               child: ListView(
@@ -285,7 +429,10 @@ class MoreScreen extends StatelessWidget {
                     ListTile(
                       title: label,
                       trailing: value == current
-                          ? Icon(Icons.check_circle_rounded, color: ctx.colors.primary)
+                          ? Icon(
+                              Icons.check_circle_rounded,
+                              color: ctx.colors.primary,
+                            )
                           : null,
                       onTap: () => Navigator.pop(ctx, value),
                     ),
@@ -300,78 +447,63 @@ class MoreScreen extends StatelessWidget {
 
   Future<void> _pickLanguage(BuildContext context) async {
     final s = context.read<SettingsController>();
-    final v = await _choose<String>(
-      context,
-      'Select a language',
-      [for (final l in kLanguages) (l.code, Text('${l.flag}   ${l.name}'))],
-      s.locale.languageCode,
-    );
+    final v = await _choose<String>(context, 'Choose language', [
+      for (final l in kLanguages) (l.code, Text('${l.flag}   ${l.name}')),
+    ], s.locale.languageCode);
     if (v != null) await s.setLanguage(v);
   }
 
   Future<void> _pickCurrency(BuildContext context) async {
     final s = context.read<SettingsController>();
-    final v = await _choose<String>(
-      context,
-      'Select a currency',
-      [
-        for (final c in kCurrencies)
-          (
-            c.code,
-            Row(children: [
-              SizedBox(width: 56, child: Text(c.code, style: const TextStyle(fontWeight: FontWeight.w700))),
+    final v = await _choose<String>(context, 'Choose currency', [
+      for (final c in kCurrencies)
+        (
+          c.code,
+          Row(
+            children: [
+              SizedBox(
+                width: 56,
+                child: Text(
+                  c.code,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
               Expanded(child: Text(c.name)),
               Text(c.symbol),
-            ])
+            ],
           ),
-      ],
-      s.currencyCode,
-    );
+        ),
+    ], s.currencyCode);
     if (v != null) await s.setCurrency(v);
   }
 
   Future<void> _pickDateFormat(BuildContext context) async {
     final s = context.read<SettingsController>();
     final now = DateTime.now();
-    final v = await _choose<String>(
-      context,
-      'Select a date format',
-      [
-        for (final f in kDateFormats)
-          (f, Text(DateFormat(f, s.locale.languageCode).format(now)))
-      ],
-      s.dateFormat,
-    );
+    final v = await _choose<String>(context, 'Choose date format', [
+      for (final f in kDateFormats)
+        (f, Text(DateFormat(f, s.locale.languageCode).format(now))),
+    ], s.dateFormat);
     if (v != null) await s.setDateFormat(v);
   }
 
   Future<void> _pickFirstDay(BuildContext context) async {
     final s = context.read<SettingsController>();
     final lang = s.locale.languageCode;
-    final v = await _choose<int>(
-      context,
-      'First day of week',
-      [
-        for (final d in [DateTime.monday, DateTime.saturday, DateTime.sunday])
-          (d, Text(DateFormat.EEEE(lang).format(DateTime(2024, 1, d))))
-      ],
-      s.firstWeekday,
-    );
+    final v = await _choose<int>(context, 'First day of week', [
+      for (final d in [DateTime.monday, DateTime.saturday, DateTime.sunday])
+        (d, Text(DateFormat.EEEE(lang).format(DateTime(2024, 1, d)))),
+    ], s.firstWeekday);
     if (v != null) await s.setFirstWeekday(v);
   }
 
   Future<void> _pickTheme(BuildContext context) async {
     final s = context.read<SettingsController>();
-    final v = await _choose<ThemeMode>(
-      context,
-      'Theme',
-      [
-        (ThemeMode.system, Text(context.tr('System default'))),
-        (ThemeMode.light, Text(context.tr('Light'))),
-        (ThemeMode.dark, Text(context.tr('Dark'))),
-      ],
-      s.themeMode,
-    );
+    final v = await _choose<ThemeMode>(context, 'Theme', [
+      (ThemeMode.system, Text(context.tr('System default'))),
+      (ThemeMode.light, Text(context.tr('Light'))),
+      (ThemeMode.dark, Text(context.tr('Dark'))),
+    ], s.themeMode);
     if (v != null) await s.setThemeMode(v);
   }
 }
@@ -401,14 +533,18 @@ class _Credits extends StatelessWidget {
                           kAppName,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.w800),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 8),
                       // Version badge.
                       Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 2),
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: colors.primary.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(20),

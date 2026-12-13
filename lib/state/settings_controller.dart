@@ -46,8 +46,10 @@ class SettingsController extends ChangeNotifier {
 
   Locale get locale {
     final code = _prefs.getString(_kLang) ?? _deviceLanguage();
-    final lang = kLanguages.firstWhere((l) => l.code == code,
-        orElse: () => kLanguages.first);
+    final lang = kLanguages.firstWhere(
+      (l) => l.code == code,
+      orElse: () => kLanguages.first,
+    );
     return lang.locale;
   }
 
@@ -191,8 +193,9 @@ class SettingsController extends ChangeNotifier {
     await _prefs.setInt(_kPinFailures, n);
     if (n % 5 == 0) {
       const steps = [30, 60, 300, 900];
-      final lock =
-          Duration(seconds: steps[(n ~/ 5 - 1).clamp(0, steps.length - 1)]);
+      final lock = Duration(
+        seconds: steps[(n ~/ 5 - 1).clamp(0, steps.length - 1)],
+      );
       _lockEndsAt = _monotonic.elapsed + lock;
       _lastSavedLockSecs = lock.inSeconds;
       await _prefs.setInt(_kPinLockRemainingMs, lock.inMilliseconds);
@@ -217,8 +220,8 @@ class SettingsController extends ChangeNotifier {
 
   static String _deviceCurrency() {
     try {
-      final code =
-          NumberFormat.simpleCurrency(locale: Platform.localeName).currencyName;
+      final code = NumberFormat.simpleCurrency(locale: Platform.localeName)
+          .currencyName;
       if (code != null && code.length == 3) return code;
     } catch (_) {}
     return 'USD';

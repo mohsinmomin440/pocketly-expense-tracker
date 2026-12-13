@@ -15,6 +15,8 @@ No sign-up, no ads, no tracking, no internet permission. Your money data never l
 [![Dart](https://img.shields.io/badge/Dart-3.13-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 ![Platforms](https://img.shields.io/badge/platform-Android%20%7C%20iOS-4F46E5)
 ![Offline first](https://img.shields.io/badge/offline-first-34D399)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22C55E)](LICENSE)
+[![Download APK](https://img.shields.io/github/v/release/mohsinmomin440/pocketly-expense-tracker?label=download%20APK&color=4F46E5)](https://github.com/mohsinmomin440/pocketly-expense-tracker/releases/latest)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-F59E0B)](CONTRIBUTING.md)
 [![GitHub stars](https://img.shields.io/github/stars/mohsinmomin440/pocketly-expense-tracker?style=social)](https://github.com/mohsinmomin440/pocketly-expense-tracker/stargazers)
 [![Privacy](https://img.shields.io/badge/privacy-no%20tracking-7C3AED)](https://pocketly-98p.pages.dev/privacy)
@@ -123,6 +125,10 @@ Contributions are welcome! Translations are the easiest way to start: missing ke
 ## Star history
 
 [![Star History Chart](https://api.star-history.com/svg?repos=mohsinmomin440/pocketly-expense-tracker&type=Date)](https://star-history.com/#mohsinmomin440/pocketly-expense-tracker&Date)
+
+## License
+
+Pocketly is released under the [MIT License](LICENSE). © 2026 Mohsinali Momin.
 
 ## Author
 
