@@ -16,6 +16,7 @@ class AppLanguage {
 const List<AppLanguage> kLanguages = [
   AppLanguage('en', 'US', 'English', '🇺🇸'),
   AppLanguage('hi', 'IN', 'हिन्दी', '🇮🇳'),
+  AppLanguage('gu', 'IN', 'ગુજરાતી', '🇮🇳'),
   AppLanguage('ar', 'SA', 'العربية', '🇸🇦'),
   AppLanguage('de', 'DE', 'Deutsch', '🇩🇪'),
   AppLanguage('es', 'ES', 'Español', '🇪🇸'),
